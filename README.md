@@ -1,6 +1,6 @@
 # Aitoretxea SpA — sitio institucional y editorial bilingüe
 
-**Versión:** integración 2.0 · 26 de noviembre de 2026  
+**Versión:** integración 1.0 · 26 de noviembre de 2026  
 **Destino previsto:** GitHub Pages · repositorio `aitoretxea/analisis` · rama `main`  
 **Estado:** paquete preparado; no implica que esté publicado en GitHub Pages.
 
@@ -41,7 +41,7 @@ La propuesta de valor digital es ayudar a comprender y ordenar situaciones patri
 
 - La carta institucional contiene la explicación principal y las herramientas completas.
 - La página `herramientas/` solo dirige a las herramientas de la carta, no duplica su lógica.
-- La biblioteca mantiene los documentos V.0 y V.1.
+- La biblioteca mantiene los documentos V.0.1
 - Reflexiones y biblioteca no repiten la carta institucional: alojan contenido editorial y documentos.
 - La página de fuentes conserva el detalle de procedencia y las discrepancias, en lugar de duplicarlo extensamente en cada sección.
 
@@ -67,23 +67,3 @@ La propuesta de valor digital es ayudar a comprender y ordenar situaciones patri
 - Bordes rectos, reglas finas, composición editorial y jerarquía serif/sans.
 - Imagen principal generada específicamente para esta versión, de uso ilustrativo.
 - Diseño responsive, navegación lateral, áreas táctiles de al menos 44 px en controles principales, foco visible y respeto por `prefers-reduced-motion`.
-
-## Pruebas y limitaciones
-
-Se deben ejecutar antes de publicar:
-- Comprobación de enlaces y rutas con el sitio servido desde la ruta de proyecto `/analisis/`.
-- Prueba en navegador móvil y escritorio.
-- Revisión de traducciones ES/EN.
-- Prueba de cada interacción, descarga de archivos y navegación lateral.
-- Revisión de contraste y teclado.
-
-La validación de sintaxis y estructura de archivos no equivale a una auditoría completa de accesibilidad ni a una prueba de navegador real.
-
-## Publicar en GitHub Pages
-
-1. Subir el contenido de esta carpeta al directorio raíz del repositorio `aitoretxea/analisis`, rama `main`, preservando cualquier archivo que se desee mantener.
-2. En GitHub: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-3. Confirmar que el workflow `.github/workflows/pages.yml` está habilitado y tiene permisos de escritura de Pages.
-4. Esperar el despliegue exitoso y verificar `https://aitoretxea.github.io/analisis/`.
-
-El paquete no realiza por sí solo la carga al repositorio ni habilita Pages.
