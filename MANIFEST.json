@@ -1,0 +1,86 @@
+{
+  ".github/workflows/pages.yml": {
+    "bytes": 712,
+    "sha256": "9a1b02c710b90d75a33d701a170be2f0ec98ad2c68837d6509434729e084bf13"
+  },
+  ".nojekyll": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "404.html": {
+    "bytes": 2548,
+    "sha256": "dc0e45140dd717c589f94bb8fa16b4dae953343fcc152e3c29f01f8143461924"
+  },
+  "CHANGELOG.md": {
+    "bytes": 1647,
+    "sha256": "8c0c3b72a0a36a100fbf62e94c7fcf8d0d971b3b650e06408c2058564949295d"
+  },
+  "README.md": {
+    "bytes": 6793,
+    "sha256": "982eb88b0be46464dbd220cc8a6a99e9f38ff75410fc356f33191c9822c3dc75"
+  },
+  "analisis/index.html": {
+    "bytes": 6879,
+    "sha256": "f52f127124abb591a13c1b4a54730c2106f392d6bb19692a8cf6dee679c1ecbe"
+  },
+  "analisis/v0/fuente-v0-original.html": {
+    "bytes": 97347,
+    "sha256": "d77200ee3f5d08ae34e2ef67707336263ec097b27e3e309639aa14eafbd3b591"
+  },
+  "analisis/v0/index.html": {
+    "bytes": 98082,
+    "sha256": "a5b0add1e86f4d895e1563cf17a120cf5852e3a5eae5960bf8af638386ff3cdf"
+  },
+  "analisis/v0/web-compat.js": {
+    "bytes": 833,
+    "sha256": "d7d6fcff1457200aeafb52dd93ac273bc4df53767dc7c3e8ddd9d159e0951dd1"
+  },
+  "analisis/v1/index.html": {
+    "bytes": 7880,
+    "sha256": "3c45100a68bd333d4f616b7407fd534c98c2e17a45f6197af50f93c63cad821d"
+  },
+  "assets/favicon.svg": {
+    "bytes": 285,
+    "sha256": "308afeb73c531a4fd924875281d62093732cd73bc3d64f2f9b99867b83d9326e"
+  },
+  "assets/images/hero-heritage.webp": {
+    "bytes": 163436,
+    "sha256": "6731498587cb9ef0c7c0a52d1aeb18f9f0858b8334fb859d96d5fc4c8b5f6d6b"
+  },
+  "assets/site.css": {
+    "bytes": 23221,
+    "sha256": "1e70c74c852f5357ec0d31e15be8f8569a20511dfa0720db7009939edd95c7ff"
+  },
+  "assets/site.js": {
+    "bytes": 54755,
+    "sha256": "c9155dc6b84c16f257c65e37019b8d30766416a8e26aeb7d95d376021e2cb812"
+  },
+  "fuentes/index.html": {
+    "bytes": 13976,
+    "sha256": "0451a7306ce32afe9ffd10486ebb68c97e07f744187e08d86f8f2dd181228233"
+  },
+  "fuentes/notebooklm-original.html": {
+    "bytes": 142685,
+    "sha256": "0eeb0451f6279186586b2c3d2b62bb4ab2fe91392e5fc9925311ae8c467f80f5"
+  },
+  "herramientas/index.html": {
+    "bytes": 1946,
+    "sha256": "bf2cfd87e108efe0d4a0a7c480a7590caedb275a9ff3b4e7824ed5454f9c0d41"
+  },
+  "index.html": {
+    "bytes": 144094,
+    "sha256": "55cf349e0bbb1c8c4e81f9c644cf71e98cfc0e052669e501c8a1b8379c882660"
+  },
+  "reflexiones/index.html": {
+    "bytes": 6427,
+    "sha256": "3b0681aff4283b271c91ab971c4d461030879d53befb84526ead12f2df8b439f"
+  },
+  "robots.txt": {
+    "bytes": 23,
+    "sha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
+  },
+  "assets/images/hero-editorial.webp": {
+    "bytes": 146496,
+    "sha256": "f64c1e780f35ad662adfd1a0dcf074fb88d3a73e33035ec4ecaba943f223789e"
+  }
+}

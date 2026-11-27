@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Blindaje Patrimonial, Gobernanza Corporativa y Planificación Sucesoria en Chile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-heavy: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Shared semantic & derived tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+      --title-lede: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+      --title-brass: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --positive-wash: color-mix(in srgb, var(--secondary) 10%, var(--surface-container-low));
+      --warning-wash: color-mix(in srgb, var(--tertiary) 10%, var(--surface-container-low));
+      --error-wash: color-mix(in srgb, var(--error) 8%, var(--surface-container-low));
+      --primary-hover: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h1 {
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { font-weight: 600; color: var(--on-surface); }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+    .label-voice {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Title Band (Charter #1 & #2) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-rule-heavy);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .title-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .title-band .kicker {
+      color: var(--title-brass);
+      margin-bottom: var(--space-sm);
+    }
+    .title-band h1 {
+      color: var(--on-primary);
+      max-width: 24ch;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+    .title-band h1 em {
+      font-style: italic;
+      color: var(--title-brass);
+    }
+    .title-band .lede {
+      color: var(--title-lede);
+      font-size: var(--subhead-size);
+      line-height: 1.48;
+      max-width: 62ch;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .title-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-lg);
+    }
+    .title-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid color-mix(in srgb, var(--on-primary) 18%, var(--primary));
+    }
+    .title-nav a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--title-lede);
+      text-decoration: none;
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .title-nav a:hover {
+      color: var(--on-primary);
+      border-bottom-color: var(--outline);
+    }
+    .title-nav a:focus-visible {
+      outline: 2px solid var(--on-primary);
+      outline-offset: 2px;
+    }
+
+    /* Buttons (Charter) */
+    .btn {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: var(--rounded);
+      padding: 0 var(--space-lg);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-on-navy {
+      background: var(--on-primary);
+      color: var(--primary);
+      border-color: var(--on-primary);
+      font-weight: 600;
+    }
+    .btn-on-navy:hover {
+      background: var(--surface-container);
+    }
+    .btn-outline-navy {
+      background: transparent;
+      color: var(--on-primary);
+      border-color: var(--title-brass);
+    }
+    .btn-outline-navy:hover {
+      background: color-mix(in srgb, var(--on-primary) 10%, var(--primary));
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-subtle {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-subtle:hover {
+      background: var(--surface-container-high);
+    }
+    .btn[disabled] {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Tags (squared stamp, Charter) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      border: 1px solid var(--outline);
+      background: transparent;
+      border-radius: var(--rounded);
+      padding: 0.18rem 0.5rem;
+      line-height: 1.3;
+    }
+    .tag-positive {
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .tag-error {
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Figure Cards (Charter #3 & #4) */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .figure-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .figure-delta.positive { color: var(--secondary); }
+
+    /* Section Head (Charter #5) */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .section-head .section-lede {
+      margin-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 1.0625rem;
+      max-width: 72ch;
+    }
+
+    /* Editorial Asymmetric Split */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .aside-note {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .aside-note h3 {
+      margin-bottom: var(--space-sm);
+      font-size: 1.125rem;
+    }
+    .aside-note p, .aside-note li {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Card Grids & Container Queries */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper { container-type: inline-size; }
+    .card-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 480px) {
+      .card-inner.split-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+    @container (max-width: 479px) {
+      .card-inner.split-cols { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .leaf-panel-subtle {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    /* Tables (Charter: no vertical lines, surface-container-high header, hairlines, tabular-nums) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tbody tr:hover {
+      background: color-mix(in srgb, var(--surface-container) 45%, var(--surface-container-low));
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Interactive Controls & Inputs */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .seg-btn {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container);
+    }
+    .seg-btn[aria-pressed="true"],
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    select, input[type="text"] {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      width: 100%;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    select:focus, input[type="text"]:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    /* Callout Stripes */
+    .callout {
+      padding: var(--space-md) var(--space-lg);
+      border-left: 3px solid var(--outline);
+      background: var(--surface-container-low);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+    }
+    .callout.callout-positive {
+      border-left-color: var(--secondary);
+      background: var(--positive-wash);
+    }
+    .callout.callout-error {
+      border-left-color: var(--error);
+      background: var(--error-wash);
+    }
+    .callout.callout-warning {
+      border-left-color: var(--tertiary);
+      background: var(--warning-wash);
+    }
+
+    /* Lists */
+    .clean-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .clean-list li {
+      color: var(--on-surface);
+    }
+
+    /* Diagram SVG Styling (uses CSS custom properties exclusively) */
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .svg-diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-box-primary { fill: var(--primary); stroke: var(--primary); stroke-width: 1.5; }
+    .svg-box-leaf { fill: var(--surface-container-low); stroke: var(--outline); stroke-width: 1.5; }
+    .svg-box-cream { fill: var(--surface-container); stroke: var(--outline-variant); stroke-width: 1.5; }
+    .svg-box-green { fill: var(--positive-wash); stroke: var(--secondary); stroke-width: 1.5; }
+    .svg-box-risk { fill: var(--error-wash); stroke: var(--error); stroke-width: 1.5; }
+    .svg-line-brass { stroke: var(--outline); stroke-width: 2; fill: none; }
+    .svg-line-navy { stroke: var(--primary); stroke-width: 1.75; fill: none; }
+    .svg-line-dashed { stroke: var(--secondary); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+    .svg-text-on-navy { fill: var(--on-primary); font-family: var(--font-headline); font-size: 14px; font-weight: 400; }
+    .svg-text-sub-navy { fill: var(--title-brass); font-family: var(--font-label); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .svg-text-title { fill: var(--on-surface); font-family: var(--font-headline); font-size: 13.5px; font-weight: 700; }
+    .svg-text-body { fill: var(--on-surface-variant); font-family: var(--font-body); font-size: 11px; }
+    .svg-text-kicker { fill: var(--tertiary); font-family: var(--font-label); font-size: 9.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .svg-text-green { fill: var(--secondary); font-family: var(--font-label); font-size: 10px; font-weight: 600; }
+
+    /* Clauses Explorer */
+    .clause-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .clause-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .clause-item-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .clause-item-btn:hover {
+      background: var(--surface-container);
+    }
+    .clause-item-btn.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .clause-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      display: block;
+    }
+    .clause-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Checklist Auditor */
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .check-row:hover {
+      background: var(--surface-container);
+    }
+    .check-row.checked {
+      background: var(--positive-wash);
+      border-color: var(--secondary);
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.level-high { background: var(--secondary); }
+    .progress-fill.level-mid { background: var(--tertiary); }
+    .progress-fill.level-low { background: var(--error); }
+
+    /* Collapsible details */
+    details.legal-detail {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.legal-detail summary {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.legal-detail summary::-webkit-details-marker { display: none; }
+    details.legal-detail .detail-body {
+      padding-top: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-top: var(--hairline);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer / Sources */
+    .cta-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-top: var(--brass-rule-heavy);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .cta-band h2 {
+      color: var(--on-primary);
+      margin-bottom: var(--space-sm);
+    }
+    .cta-band p {
+      color: var(--title-lede);
+    }
+    .sources-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .editorial-split,
+      .clause-layout,
+      .cta-band {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .cta-band {
+        padding: var(--space-lg);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Navy Title Band -->
+  <header class="title-band">
+    <div class="title-inner">
+      <span class="kicker">Compendio Técnico · Derecho Societario, Sucesorio, de Familia y Tributario en Chile</span>
+      <h1>Blindaje Patrimonial, Gobernanza Corporativa y <em>Planificación Sucesoria</em></h1>
+      <p class="lede">
+        Guía estratégica y comparativa entre Sociedad de Responsabilidad Limitada (Ltda.) y Sociedad por Acciones (SpA): cómo blindar activos ante fallecimientos, divorcios, acreedores, menores de edad, socios en el extranjero y fiscalización tributaria del SII.
+      </p>
+      <div class="title-actions">
+        <a href="#diagnostico" class="btn btn-on-navy">
+          <i data-lucide="shield-check" aria-hidden="true"></i>
+          Evaluar blindaje de mi empresa
+        </a>
+        <a href="#comparativa" class="btn btn-outline-navy">
+          <i data-lucide="scale" aria-hidden="true"></i>
+          Comparar Ltda. vs. SpA
+        </a>
+      </div>
+      <nav class="title-nav" aria-label="Navegación por secciones">
+        <a href="#comparativa">01. Ltda. vs. SpA</a>
+        <a href="#fallecimiento">02. Muerte del Socio</a>
+        <a href="#familia">03. Derecho de Familia</a>
+        <a href="#intangibles">04. Intangibles y SII</a>
+        <a href="#especiales">05. Socios Especiales</a>
+        <a href="#pactos">06. Pactos y Gobernanza</a>
+        <a href="#diagnostico">07. Auditoría Activa</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Key Statement Figures -->
+    <section aria-label="Indicadores normativos clave">
+      <div class="figure-grid">
+        <article class="figure-card">
+          <span class="label-voice">Impuesto Herencia · Ley 16.271</span>
+          <div class="figure-value">1% – 25%</div>
+          <div class="figure-title">Escala progresiva patrimonial</div>
+          <div class="figure-delta">Exención 50 UTA en herencia vs. 5 UTA en donación irrevocable</div>
+        </article>
+        <article class="figure-card">
+          <span class="label-voice">Tasación SII · Ley 21.713</span>
+          <div class="figure-value">40%</div>
+          <div class="figure-title">Impuesto sanción Art. 21 LIR</div>
+          <div class="figure-delta">Aplica ante traspasos fuera de Valor Normal de Mercado (Art. 64 CT)</div>
+        </article>
+        <article class="figure-card">
+          <span class="label-voice">Formalidad Ltda. · Ley 3.918</span>
+          <div class="figure-value">60 días</div>
+          <div class="figure-title">Plazo registro y publicación</div>
+          <div class="figure-delta positive">Escritura pública + CBR + Diario Oficial para cambios tras deceso</div>
+        </article>
+        <article class="figure-card">
+          <span class="label-voice">Continuidad EIRL · Ley 19.857</span>
+          <div class="figure-value">1 año</div>
+          <div class="figure-title">Giro con gerente común</div>
+          <div class="figure-delta">Termina por muerte del titular; al vencimiento cesa la responsabilidad limitada</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección 1: Ltda vs SpA -->
+    <section id="comparativa" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">01 · Arquitectura Societaria Base</span>
+        <h2>Sociedad Limitada vs. SpA: el mito de la protección automática</h2>
+        <p class="section-lede">
+          Tanto la Sociedad de Responsabilidad Limitada como la Sociedad por Acciones limitan la responsabilidad personal de los socios al monto de sus aportes. La verdadera diferencia patrimonial está en <strong>quién puede entrar</strong>, <strong>cómo se embargan o ceden las participaciones</strong> y <strong>qué ocurre cuando falta un socio</strong>.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="leaf-panel">
+          <h3>La paradoja operativa entre rigidez familiar y agilidad societaria</h3>
+          <p>
+            En la práctica chilena, elegir entre una <strong>Limitada (Ltda.)</strong> y una <strong>SpA</strong> responde al nivel de confianza entre socios y al tipo de activo protegido. La Limitada es una sociedad de personas: cualquier modificación estatutaria, aumento de capital o cesión de derechos exige el consentimiento <strong>unánime</strong> de todos los socios mediante escritura pública con fecha cierta e inscripción en registro.
+          </p>
+          <p>
+            Esa rigidez convierte a la Limitada en un escudo disuasivo potente frente a acreedores externos: si un acreedor embarga los derechos sociales de un socio deudor, queda atrapado en una estructura donde no puede forzar modificaciones ni enajenar bienes sin la firma de los demás familiares.
+          </p>
+          <p>
+            La <strong>SpA</strong>, en cambio, es una sociedad de capital diseñada para maniobrar con velocidad: admite un único accionista, series de acciones con voto múltiple o dividendo preferente, aumentos de capital ágiles y traspasos mediante instrumento privado (ante dos testigos o notario, anotado en el Registro de Accionistas). Sin embargo, su flexibilidad conlleva riesgos si se constituye con modelos genéricos: <strong>no incluye obligación implícita de no competencia</strong> y sus acciones son fácilmente embargables y rematables por terceros si los estatutos no restringen su transferencia.
+          </p>
+          <div class="callout callout-warning" style="margin-top: var(--space-md);">
+            <strong>Advertencia sobre fechas y formalidades en cesiones:</strong> En una SpA la cesión de acciones puede firmarse por instrumento privado ante dos testigos o notario, pero su oponibilidad frente a la sociedad y terceros (SII, bancos) exige inscripción en el Registro de Accionistas y acreditación real del origen de fondos (Arts. 70 y 71 LIR). Simular fechas o traspasos sin pago real expone a recalificación como donación encubierta (Art. 63 Ley 16.271) o nulidad por simulación.
+          </div>
+        </div>
+
+        <aside class="aside-note">
+          <span class="kicker">Regla de Decisión</span>
+          <h3>¿Cuándo conviene cada vehículo?</h3>
+          <ul class="clean-list">
+            <li><strong>Sociedad Limitada:</strong> recomendada para sociedades holding familiares de inmuebles o patrimonio cerrado entre parientes de alta confianza, donde la unanimidad frena hostilidades de terceros.</li>
+            <li><strong>SpA Blindada:</strong> superior para empresas operativas, proyectos con inversionistas, socios sin confianza plena o estructuras que requieren series de acciones, voto múltiple y pactos de salida rápida.</li>
+            <li><strong>EIRL:</strong> útil solo para emprendimiento unipersonal inicial; altamente vulnerable en planificación sucesoria porque se extingue con la muerte del titular.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Tabla comparativa -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensión de Blindaje</th>
+              <th>Sociedad Limitada (Ley 3.918)</th>
+              <th>Sociedad por Acciones · SpA (Art. 424 CCom)</th>
+              <th>EIRL (Ley 19.857)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Naturaleza y confianza</strong></td>
+              <td>Sociedad de personas; importa la identidad del socio.</td>
+              <td>Sociedad de capital; enfocada en aportes y acciones.</td>
+              <td>Empresa unipersonal con patrimonio separado.</td>
+            </tr>
+            <tr>
+              <td><strong>Modificación de estatutos y capital</strong></td>
+              <td>Requiere unanimidad de socios, escritura pública, extracto en CBR y Diario Oficial (o RES).</td>
+              <td>Mayoría definida en estatuto o junta; si es unánime sin junta, firma de todos (Art. 427 CCom).</td>
+              <td>Decisión del titular por escritura pública inscrita y publicada (o RES).</td>
+            </tr>
+            <tr>
+              <td><strong>Cesión a terceros y defensa ante embargo</strong></td>
+              <td>Exige reforma unánime de estatutos; disuade a acreedores embargantes de derechos.</td>
+              <td>Libre cesibilidad por defecto (instrumento privado ante 2 testigos o notario); requiere pacto de preferencia.</td>
+              <td>No admite nuevos socios; solo venta del establecimiento o transformación previa.</td>
+            </tr>
+            <tr>
+              <td><strong>Fallecimiento de un socio / titular</strong></td>
+              <td>Disolución salvo cláusula de continuidad o subentendido (Arts. 2103–2104 CC y Art. 4 Ley 3.918).</td>
+              <td>No termina (Art. 444 CCom / Art. 103 Ley 18.046); acciones pasan a herederos.</td>
+              <td>Termina (Art. 15 letra e); herederos pueden seguir giro 1 año con gerente común.</td>
+            </tr>
+            <tr>
+              <td><strong>Obligación de no competencia</strong></td>
+              <td>Implícita en la naturaleza de la sociedad de personas.</td>
+              <td>No va implícita; exige cláusula expresa en pacto de accionistas.</td>
+              <td>No aplica al existir un único titular.</td>
+            </tr>
+            <tr>
+              <td><strong>Valorización SII (Herencia / Donación)</strong></td>
+              <td>Art. 46 letra f Ley 16.271: activos reales menos pasivos acreditados (en cascada si hay filiales).</td>
+              <td>Art. 46 bis Ley 16.271: valor comercial de mercado (flujos, utilidades, informe técnico).</td>
+              <td>Valorización de activos netos del balance y bienes incorporales tasables.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Simulador Interactivo de Estructura -->
+      <div class="leaf-panel">
+        <span class="kicker">Simulador de Arquitectura Societaria</span>
+        <h3>¿Limitada familiar, SpA blindada o estructura Dual Holding + Operativa?</h3>
+        <p>Ajuste las tres variables de su escenario para obtener una recomendación estructural fundamentada:</p>
+        <div class="form-grid" style="margin-top: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="sim-socios">Composición de Socios</label>
+            <select id="sim-socios" onchange="updateStructureSim()">
+              <option value="familia-unida">Familia nuclear con alta confianza</option>
+              <option value="socios-mixtos">Socios externos o ramas familiares diversas</option>
+              <option value="controlador-unico">Fundador único con hijos menores o herederos</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-objetivo">Prioridad de Blindaje</label>
+            <select id="sim-objetivo" onchange="updateStructureSim()">
+              <option value="patrimonio-pasivo">Resguardar inmuebles, inversiones y marcas</option>
+              <option value="operacion-riesgo">Operación comercial con personal y créditos</option>
+              <option value="crecimiento-capital">Levantar capital o incorporar ejecutivos clave</option>
+            </select>          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-sucesion">Riesgo Sucesorio / Conyugal</label>
+            <select id="sim-sucesion" onchange="updateStructureSim()">
+              <option value="estandar">Bajo (socios en separación de bienes)</option>
+              <option value="conyugal">Medio (socios en sociedad conyugal vigente)</option>
+              <option value="critico">Alto (dependencia de firma única o herederos múltiples)</option>
+            </select>
+          </div>
+        </div>
+        <div id="sim-result" class="callout callout-positive" style="margin-top: var(--space-lg);"></div>
+      </div>
+    </section>
+
+    <!-- Sección 2: Fallecimiento del Socio Controlador -->
+    <section id="fallecimiento" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">02 · Escenario Crítico 1</span>
+        <h2>Fallecimiento del socio controlador o clave: cómo evitar la parálisis</h2>
+        <p class="section-lede">
+          Cuando una sola persona concentra la representación legal, las claves bancarias, la firma ante el SII y la dirección estratégica, su fallecimiento detiene la empresa mientras las obligaciones laborales y tributarias siguen corriendo. La sucesión patrimonial y la sucesión del control son procesos distintos que deben diseñarse por separado.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="leaf-panel">
+          <span class="tag">Mandatos y Firmas</span>
+          <h3 style="margin-top: var(--space-sm);">Caducidad inmediata del poder</h3>
+          <p style="margin-top: var(--space-xs);">
+            Conforme al <strong>Art. 2163 N° 5 del Código Civil</strong>, el mandato termina por la muerte del mandante o del mandatario. Seguir operando cuentas bancarias o firmando contratos con el poder del socio fallecido expone a nulidad e impugnaciones.
+          </p>
+          <p>
+            <strong>Resguardo indispensable:</strong> designar y mantener vigente un <strong>segundo representante legal</strong> con facultades bancarias, tributarias y contractuales autónomas (administración indistinta o suplente estatutario).
+          </p>
+        </article>
+
+        <article class="leaf-panel">
+          <span class="tag">Limitada · Art. 2103–2105 CC</span>
+          <h3 style="margin-top: var(--space-sm);">Cláusula obligatoria vs. facultativa</h3>
+          <p style="margin-top: var(--space-xs);">
+            La regla general del Art. 2103 CC disuelve la sociedad de personas por muerte de un socio, salvo pacto expreso (subentendido en Ltda. por el Art. 4 Ley 3.918 y Art. 2104 CC). Doctrina y Corte Suprema distinguen entre:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Obligatoria:</strong> los herederos entran por la sola aceptación de la herencia.</li>
+            <li><strong>Facultativa:</strong> los herederos deben aceptar la herencia <em>y además</em> adherir expresamente a la calidad de socios antes de ceder sus derechos.</li>
+          </ul>
+        </article>
+
+        <article class="leaf-panel">
+          <span class="tag">Gobernanza · Art. 401 CCom</span>
+          <h3 style="margin-top: var(--space-sm);">Mandatario común y Buy-out</h3>
+          <p style="margin-top: var(--space-xs);">
+            Si ingresan múltiples herederos, los estatutos deben exigir que actúen representados por un <strong>mandatario común y único (persona natural)</strong>, evitando que desacuerdos en la comunidad hereditaria bloqueen el quórum.
+          </p>
+          <p>
+            En pactos de accionistas de SpA (<strong>Art. 435 CCom</strong>), conviene pactar opciones de compra forzosa (<strong>Buy-out</strong>) o derecho de adquisición preferente para comprar la cuota a los herederos con regla de valoración preestablecida.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Protocol Selector -->
+      <div class="leaf-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker">Protocolo Operativo Post-Fallecimiento</span>
+            <h3>Ruta jurídica según tipo de sociedad</h3>
+          </div>
+          <div class="control-bar" role="group" aria-label="Seleccionar tipo de sociedad">
+            <button type="button" class="seg-btn active" id="btn-death-spa" onclick="setDeathProtocol('spa')">SpA</button>
+            <button type="button" class="seg-btn" id="btn-death-ltda" onclick="setDeathProtocol('ltda')">Sociedad Limitada</button>
+            <button type="button" class="seg-btn" id="btn-death-eirl" onclick="setDeathProtocol('eirl')">EIRL</button>
+          </div>
+        </div>
+        <div id="death-protocol-panel"></div>
+      </div>
+
+      <details class="legal-detail">
+        <summary>
+          <span>Contingencias tributarias ocultas en la herencia empresarial (SII y Ley 16.271)</span>
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </summary>
+        <div class="detail-body">
+          <p>
+            El impuesto a la herencia grava el patrimonio neto del causante. Las <strong>utilidades retenidas</strong> no distribuidas y las <strong>cuentas por cobrar</strong> que el socio controlador mantenía contra sus propias sociedades integran la masa hereditaria y pueden generar doble tributación económica si no se ordenan previamente. Además, el SII valoriza los derechos de Ltda. sumando activos a valor real menos pasivos (Art. 46 letra f) y las acciones de SpA a valor comercial de mercado (Art. 46 bis), muy por encima del valor libro contable.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Sección 3: Protección en el Derecho de Familia -->
+    <section id="familia" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">03 · Escenario Crítico 2</span>
+        <h2>Protección en el Derecho de Familia: matrimonio, divorcio y acreedores</h2>
+        <p class="section-lede">
+          El régimen patrimonial del matrimonio determina si sus acciones o derechos sociales pertenecen exclusivamente a usted o si forman parte de una comunidad ganancial expuesta a liquidación ante divorcio o persecución por deudas del cónyuge.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="leaf-panel">
+          <span class="tag">Regla General · Art. 1725 N° 5 CC</span>
+          <h3 style="margin-top: var(--space-sm);">Sociedad Conyugal vs. Separación</h3>
+          <p style="margin-top: var(--space-xs);">
+            Si se contrae matrimonio sin capitulaciones, rige la <strong>Sociedad Conyugal</strong>. Toda participación societaria adquirida a título oneroso durante el matrimonio ingresa al haber social. Al liquidarse por divorcio, la adjudicación en partición opera con efecto declarativo retroactivo (<strong>Art. 1344 CC</strong>), lo que puede introducir a un ex cónyuge en la mesa de socios sin consentimiento previo de los demás.
+          </p>
+          <p>
+            <strong>Alternativas preventivas:</strong> capitulaciones matrimoniales antes de casarse, o pacto posterior por escritura pública de <strong>Separación Total de Bienes</strong> o <strong>Participación en los Gananciales (Ley 19.335)</strong> (Art. 1723 CC), donde cada cónyuge administra y dispone libremente de sus sociedades.
+          </p>
+        </article>
+
+        <article class="leaf-panel">
+          <span class="tag tag-positive">Escudo Activo · Art. 150 CC</span>
+          <h3 style="margin-top: var(--space-sm);">Patrimonio Reservado de la Mujer Casada</h3>
+          <p style="margin-top: var(--space-xs);">
+            Permite a la mujer casada en sociedad conyugal constituir sociedades, aportar capital o comprar inmuebles con plena autonomía y sin autorización del marido, siempre que cumpla <strong>tres requisitos copulativos</strong>:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Trabajo separado</strong> del marido (profesión, oficio o comercio independiente).</li>
+            <li><strong>Remuneración efectiva</strong> acreditable (liquidaciones, boletas, retiros).</li>
+            <li><strong>Financiamiento con fondos propios</strong> de dicho trabajo y cláusula expresa en la escritura pública.</li>
+          </ul>
+          <p style="margin-top: var(--space-sm);">
+            <strong>Blindaje doble:</strong> los acreedores del marido no pueden embargar estos bienes y, al divorciarse, la mujer puede <strong>renunciar a los gananciales</strong> para conservar el 100% de sus sociedades o inmuebles reservados.
+          </p>
+        </article>
+
+        <article class="leaf-panel">
+          <span class="tag">Resguardo Residencial · Ley 19.335</span>
+          <h3 style="margin-top: var(--space-sm);">Bien Familiar sobre Acciones y Derechos</h3>
+          <p style="margin-top: var(--space-xs);">
+            Muchos empresarios transfieren la vivienda familiar a una sociedad patrimonial. El <strong>Art. 146 del Código Civil (Ley 19.335)</strong> permite declarar como <strong>Bien Familiar</strong> no solo el inmueble, sino también los <strong>derechos o acciones</strong> que los cónyuges posean en sociedades propietarias del inmueble que sirve de residencia principal de la familia.
+          </p>
+          <p>
+            <strong>Efecto jurídico:</strong> queda prohibido enajenar, gravar o prometer gravar esos derechos sociales o el inmueble sin la voluntad de ambos cónyuges, otorgando además beneficio de excusión frente a embargos de terceros.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Family Regime Explorer -->
+      <div class="leaf-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker">Comparador de Impacto Conyugal</span>
+            <h3>¿Cómo responde su participación societaria según el régimen?</h3>
+          </div>
+          <div class="control-bar" role="group" aria-label="Seleccionar régimen familiar">
+            <button type="button" class="seg-btn active" id="btn-fam-conyugal" onclick="setFamilyRegime('conyugal')">Sociedad Conyugal</button>
+            <button type="button" class="seg-btn" id="btn-fam-art150" onclick="setFamilyRegime('art150')">Patrimonio Reservado (Art. 150)</button>
+            <button type="button" class="seg-btn" id="btn-fam-separacion" onclick="setFamilyRegime('separacion')">Separación Total</button>
+            <button type="button" class="seg-btn" id="btn-fam-bienfam" onclick="setFamilyRegime('bienfam')">Bien Familiar (Art. 146)</button>
+          </div>
+        </div>
+        <div id="family-regime-panel" class="card-wrapper"></div>
+      </div>
+    </section>
+
+    <!-- Sección 4: Blindaje de Activos Intangibles y Créditos -->
+    <section id="intangibles" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">04 · Escenario Crítico 3</span>
+        <h2>Blindaje de intangibles, créditos y cumplimiento tributario (Art. 64 CT)</h2>
+        <p class="section-lede">
+          Separar los activos estratégicos (inmuebles, marcas, patentes, software y know-how) de la operación comercial diaria protege el patrimonio ante demandas laborales, quiebras o acreedores bancarios, pero exige estricto cumplimiento de las normas de tasación de la Ley 21.713.
+        </p>
+      </div>
+
+      <!-- Architectural Diagram -->
+      <div class="diagram-frame">
+        <span class="kicker">Esquema Estructural Recomendado</span>
+        <h3 style="margin-bottom: var(--space-md);">Separación de Riesgo: Holding Patrimonial vs. Sociedad Operativa</h3>
+        <svg class="svg-diagram" viewBox="0 0 860 330" role="img" aria-label="Diagrama estructural que separa la Holding Patrimonial propietaria de inmuebles e intangibles de la Sociedad Operativa expuesta a riesgo comercial">
+          <!-- Top Layer: Family / Partners -->
+          <rect x="260" y="14" width="340" height="62" rx="2" class="svg-box-primary"/>
+          <text x="430" y="37" text-anchor="middle" class="svg-text-sub-navy">Capa de Control y Sucesión</text>
+          <text x="430" y="57" text-anchor="middle" class="svg-text-on-navy">Socios / Familia (Pacto + Testamento + Separación Bienes)</text>
+
+          <!-- Connector down to Holding -->
+          <line x1="430" y1="76" x2="430" y2="112" class="svg-line-brass"/>
+
+          <!-- Middle Layer: Holding -->
+          <rect x="60" y="112" width="340" height="108" rx="2" class="svg-box-leaf"/>
+          <text x="80" y="135" class="svg-text-kicker">Escudo de Activos · Baja Exposición</text>
+          <text x="80" y="156" class="svg-text-title">Holding Patrimonial (Ltda. o SpA Matriz)</text>
+          <text x="80" y="177" class="svg-text-body">• Bienes raíces y oficinas</text>
+          <text x="80" y="194" class="svg-text-body">• Marcas INAPI, patentes y know-how</text>
+          <text x="80" y="211" class="svg-text-body">• Inversiones financieras y filiales</text>
+
+          <!-- Right Side: Operating Co -->
+          <rect x="460" y="112" width="340" height="108" rx="2" class="svg-box-risk"/>
+          <text x="480" y="135" class="svg-text-kicker">Riesgo Comercial · Alta Exposición</text>
+          <text x="480" y="156" class="svg-text-title">Sociedad Operativa (SpA Comercial)</text>
+          <text x="480" y="177" class="svg-text-body">• Contratos laborales y subcontratación</text>
+          <text x="480" y="194" class="svg-text-body">• Créditos bancarios, proveedores y clientes</text>
+          <text x="480" y="211" class="svg-text-body">• Demandas civiles, laborales o regulatorias</text>
+
+          <!-- Arrow between Holding & Operating -->
+          <line x1="400" y1="152" x2="460" y2="152" class="svg-line-navy"/>
+          <line x1="400" y1="184" x2="460" y2="184" class="svg-line-dashed"/>
+
+          <!-- Bottom Annotations -->
+          <rect x="60" y="244" width="340" height="70" rx="2" class="svg-box-green"/>
+          <text x="80" y="266" class="svg-text-green">Contratos de Respaldo a Valor Normal de Mercado</text>
+          <text x="80" y="285" class="svg-text-body">Arrendamiento de inmuebles y licencias de marca/patente</text>
+          <text x="80" y="302" class="svg-text-body">generan flujos lícitos desde la Operativa hacia la Holding.</text>
+
+          <rect x="460" y="244" width="340" height="70" rx="2" class="svg-box-cream"/>
+          <text x="480" y="266" class="svg-text-title">Freno al Contagio de Créditos</text>
+          <text x="480" y="285" class="svg-text-body">El acreedor de la Operativa no puede embargar los inmuebles</text>
+          <text x="480" y="302" class="svg-text-body">ni marcas de la Holding salvo fraude o aval cruzado.</text>
+
+          <line x1="230" y1="220" x2="230" y2="244" class="svg-line-brass"/>
+          <line x1="630" y1="220" x2="630" y2="244" class="svg-line-navy"/>
+        </svg>
+      </div>
+
+      <div class="card-grid-2">
+        <article class="leaf-panel">
+          <span class="kicker">Reforma Tributaria · Ley 21.713 y Circular 23/2025</span>
+          <h3>Aumentos/disminuciones de capital y Art. 64 del Código Tributario</h3>
+          <p style="margin-top: var(--space-sm);">
+            La reforma al <strong>Art. 64 del Código Tributario</strong> reemplazó el antiguo "valor en plaza" por el estándar de <strong>Valor Normal de Mercado</strong> (precio que pactarían partes independientes considerando activos, funciones y riesgos). El SII puede tasar no solo compraventas, sino también:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Aportes de inmuebles o marcas</strong> a una Holding y divisiones/fusiones societarias.</li>
+            <li><strong>Aumentos de capital con renuncia de suscripción</strong> de los fundadores para incorporar a hijos a valor nominal en sociedades con alto patrimonio subyacente.</li>
+            <li><strong>Disminuciones de capital</strong> con restitución de activos subvalorados.</li>
+          </ul>
+          <p style="margin-top: var(--space-sm);">
+            <strong>Regla de neutralidad:</strong> las reorganizaciones mantienen neutralidad tributaria solo si acreditan una <strong>razón de negocios demostrable</strong> (relevo generacional, aislamiento de riesgos) documentada en actas y respaldada por informes de valoración independientes o consulta previa vinculante (<strong>Art. 26 bis CT</strong>). De lo contrario, aplica el impuesto sanción del <strong>40% del Art. 21 LIR</strong>.
+          </p>
+        </article>
+
+        <article class="leaf-panel">
+          <span class="kicker">Traspasos Familiares · Ley 16.271 y LIR</span>
+          <h3>Donación en vida, origen de fondos y riesgo de confusión patrimonial</h3>
+          <ul class="clean-list" style="margin-top: var(--space-sm);">
+            <li><strong>Acreditación de pago (Arts. 70–71 LIR):</strong> toda venta de derechos o acciones a hijos requiere demostrar origen efectivo de fondos; sin respaldo bancario se recalifica como donación encubierta (<strong>Art. 63 Ley 16.271</strong>).</li>
+            <li><strong>Donación irrevocable vs. revocable:</strong> la irrevocable (con insinuación judicial y exención de 5 UTA) congela la valorización al balance del mes anterior, sacando la plusvalía futura de la herencia. La revocable (Art. 1136 CC) opera como anticipo que tributa recién al fallecimiento (exención de 50 UTA).</li>
+            <li><strong>Independencia patrimonial real:</strong> mezclar caja personal con caja de la empresa, cargar gastos familiares o firmar avales cruzados destruye la separación jurídica y expone al levantamiento del velo por abuso o fraude.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección 5: Casos Especiales de Socios -->
+    <section id="especiales" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">05 · Escenario Crítico 4</span>
+        <h2>Casos especiales: socios menores de edad y socios en el extranjero</h2>
+        <p class="section-lede">
+          Incorporar herederos menores de edad o socios no residentes sin resguardos previos genera bloqueos notariales, demoras ante tribunales de familia y retenciones tributarias imprevistas ante el SII y bancos.
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <article class="leaf-panel">
+          <span class="tag">Capacidad y Patria Potestad</span>
+          <h3 style="margin-top: var(--space-sm);">Socios Menores de Edad e Incapaces</h3>
+          <p style="margin-top: var(--space-xs);">
+            Los menores pueden resultar dueños de acciones o cuotas por sucesión hereditaria (<strong>Art. 2105 CC</strong> garantiza su derecho a entrar representados, salvo exclusión expresa en estatutos de Ltda.) o por planificación patrimonial mediante donaciones.
+          </p>
+          <ul class="clean-list">
+            <li><strong>Patria potestad y curador ad hoc:</strong> el menor no administra ni firma por sí mismo; comparece representado por quien ejerce la patria potestad. Cuando existe conflicto de intereses entre padres e hijos (ej. particiones hereditarias, aportes o cancelación de garantías), la ley exige designar un <strong>curador ad hoc</strong>.</li>
+            <li><strong>Autorización judicial previa:</strong> para enajenar, gravar o aportar bienes raíces o derechos societarios relevantes del menor, debe obtenerse autorización judicial acreditando utilidad o necesidad manifiesta; sin ella, el acto adolece de nulidad relativa.</li>
+            <li><strong>Resguardos societarios recomendados:</strong> en SpA, asignar series de acciones sin derecho a voto (solo derechos económicos) o estructurar la participación vía Holding; en Ltda., exigir estatutariamente un <strong>mandatario común</strong> y evitar otorgar facultades de administración directa que expongan o bloqueen la operación.</li>
+          </ul>
+        </article>
+
+        <article class="leaf-panel">
+          <span class="tag">Inversión Transfronteriza</span>
+          <h3 style="margin-top: var(--space-sm);">Socios Extranjeros o Chilenos en el Extranjero</h3>
+          <p style="margin-top: var(--space-xs);">
+            Un socio domiciliado fuera de Chile —sea inversionista extranjero o chileno residente en el exterior— enfrenta barreras operativas inmediatas si no estructura su representación local antes de constituir o modificar la sociedad.
+          </p>
+          <ul class="clean-list">
+            <li><strong>RUT de inversionista no residente (SII):</strong> todo socio o accionista extranjero sin residencia debe obtener RUT ante el SII (vía procedimiento simplificado o mediante mandatario tributario) para poder figurar en escrituras, suscribir acciones o percibir retiros.</li>
+            <li><strong>Mandatos con representación legal en Chile:</strong> es indispensable otorgar poder amplio a un mandatario domiciliado en Chile con facultades expresas ante el SII, bancos comerciales, notarías, CBR y el Registro de Empresas y Sociedades (RES), evitando que la empresa quede sin firma habilitada.</li>
+            <li><strong>Apostilla y protocolización:</strong> los poderes, certificados de vigencia de sociedades extranjeras y documentos otorgados fuera de Chile deben venir debidamente <strong>apostillados</strong> (Convenio de La Haya) o legalizados por vía consular, traducidos oficialmente al español y protocolizados ante notario chileno.</li>
+            <li><strong>Régimen tributario de remesas:</strong> los retiros o dividendos remesados al exterior quedan afectos a <strong>Impuesto Adicional</strong> (con crédito por Impuesto de Primera Categoría según régimen y eventual aplicación de Convenios para Evitar la Doble Tributación vigentes).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección 6: Gobernanza Corporativa y Pactos Parasocietarios -->
+    <section id="pactos" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">06 · Escenario Crítico 5</span>
+        <h2>Gobernanza corporativa, protocolo familiar y pactos parasocietarios</h2>
+        <p class="section-lede">
+          El blindaje real articula tres círculos que suelen chocar —<strong>Familia, Propiedad y Administración</strong>— mediante un Protocolo Familiar alineado con estatutos y un Pacto de Accionistas/Socios jurídicamente exigible.
+        </p>
+      </div>
+
+      <div class="callout" style="margin-bottom: var(--space-sm);">
+        <strong>Protocolo Familiar vs. Pacto de Accionistas:</strong> El protocolo familiar regula expectativas de empleo de parientes, remuneraciones, política de dividendos y entrada de cónyuges, pero <em>no modifica estatutos ni obliga tributariamente por sí solo</em>. Para ser exigible ante tribunales, sus reglas deben volcarse al estatuto social y al <strong>pacto de accionistas</strong> (Art. 435 CCom), respetando siempre la prohibición de pactos sobre sucesión futura (<strong>Art. 1463 CC</strong>) y las asignaciones forzosas de los legitimarios.
+      </div>
+
+      <!-- Interactive Clauses Explorer -->
+      <div class="clause-layout">
+        <div>
+          <span class="kicker">Explorador de Cláusulas Clave</span>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            Seleccione una cláusula para revisar su mecanismo, utilidad en el blindaje y consecuencia de omitirla:
+          </p>
+          <div class="clause-list" id="clause-buttons" role="tablist" aria-label="Cláusulas de pactos parasocietarios"></div>
+        </div>
+        <div class="leaf-panel" id="clause-detail" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- Sección 7: Auditor Interactivo de Blindaje Patrimonial -->
+    <section id="diagnostico" class="section-block reveal">
+      <div class="section-head">
+        <span class="kicker">07 · Auditoría Interactiva de Riesgo (Guardado Automático)</span>
+        <h2>Diagnóstico práctico de blindaje societario y sucesorio</h2>
+        <p class="section-lede">
+          Marque los resguardos que su empresa y grupo familiar ya tienen formalizados por escrito e inscritos. Su progreso se guarda automáticamente en la sesión para retomar su revisión.
+        </p>
+      </div>
+
+      <!-- Live Score Banner -->
+      <div class="leaf-panel">
+        <div class="figure-grid" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="label-voice">Índice de Preparación</span>
+            <div class="figure-value" id="audit-score-val">0%</div>
+            <div class="figure-delta" id="audit-score-label">Sin verificaciones marcadas aún — comience abajo</div>
+          </div>
+          <div>
+            <span class="label-voice">Resguardos Activos</span>
+            <div class="figure-value" id="audit-count-val">0 / 10</div>
+            <div class="figure-delta" id="audit-priority-msg">Prioridad inmediata: revisar poderes y estatutos</div>
+          </div>
+          <div style="display: flex; flex-direction: column; justify-content: center; gap: var(--space-sm);">
+            <div class="progress-track" aria-label="Nivel de preparación patrimonial">
+              <div class="progress-fill level-low" id="audit-progress-bar" style="width: 0%;"></div>
+            </div>
+            <div class="control-bar">
+              <button type="button" class="btn btn-primary" onclick="exportDiagnosticReport()">
+                <i data-lucide="download" aria-hidden="true"></i>
+                Exportar diagnóstico (.txt)
+              </button>
+              <button type="button" class="btn btn-subtle" id="reset-audit-btn" onclick="resetDiagnostic(this)">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                Restablecer
+              </button>
+            </div>
+            <span id="audit-feedback" class="label-voice" style="color: var(--secondary); min-height: 1.2em;"></span>
+          </div>
+        </div>
+
+        <div class="checklist-grid" id="audit-checklist"></div>
+      </div>
+    </section>
+
+    <!-- CTA Band -->
+    <section class="cta-band reveal" aria-label="Plan de acción recomendado">
+      <div>
+        <span class="kicker" style="color: var(--title-brass);">Hoja de Ruta de Implementación</span>
+        <h2>Ordene las reglas antes de que el conflicto o la urgencia lleguen</h2>
+        <p>
+          En un escenario de calma, los socios, cónyuges y herederos negocian soluciones equilibradas. Una revisión preventiva integral alinea cuatro piezas: estatutos vigentes (Ltda. o SpA), pacto de accionistas, régimen patrimonial matrimonial y planificación sucesoral y tributaria ante el SII.
+        </p>
+      </div>
+      <div class="aside-note" style="border-top-color: var(--outline);">
+        <span class="kicker">Secuencia Sugerida</span>
+        <h3>4 pasos iniciales inmediatos</h3>
+        <ol class="clean-list" style="padding-left: var(--space-lg);">
+          <li>Auditar cláusula de muerte y poderes vigentes en el Registro de Empresas o CBR.</li>
+          <li>Designar un segundo representante legal con firma bancaria y SII autónoma.</li>
+          <li>Revisar régimen conyugal (Art. 150 CC / Separación / Bien Familiar Art. 146).</li>
+          <li>Validar valorizaciones (Art. 64 CT) antes de donar, aportar inmuebles o aumentar capital.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Sources & Legal Notice -->
+    <footer class="sources-footer">
+      <span class="kicker">Marco Normativo y Fuentes de Referencia</span>
+      <p style="max-width: 95ch; margin-top: var(--space-xs);">
+        <strong>Normativa chilena citada:</strong> Código Civil (Arts. 146, 150, 951, 955, 1097, 1136, 1344, 1463, 1723, 1725 N° 5, 2103, 2104, 2105 y 2163 N° 5); Código de Comercio (Arts. 350, 354, 401, 407, 424–446); Código Tributario (Arts. 26 bis y 64 reformado por Ley N° 21.713 y Circular SII N° 23 de 2025); Ley sobre Impuesto a la Renta (Arts. 13, 17 N° 9, 21, 70 y 71); Ley N° 3.918 (Sociedades de Responsabilidad Limitada); Ley N° 16.271 (Impuesto a las Herencias, Asignaciones y Donaciones, Arts. 2°, 23, 46, 46 bis y 63); Ley N° 18.046 y DS N° 702 Reglamento de Sociedades Anónimas (Art. 44); Ley N° 19.335 (Participación en los Gananciales y Bienes Familiares); Ley N° 19.857 (EIRL, Arts. 9 y 15); Ley N° 20.659 (Régimen Simplificado, Arts. 13 bis y 14).
+      </p>
+      <p style="max-width: 95ch;">
+        <strong>Fuentes jurídicas y doctrinarias de respaldo:</strong> Análisis comparado de estructuras societarias y protección patrimonial (discusión práctica Ltda. vs. SpA); Bettiz Legal (guía sobre fallecimiento de socio en SpA, Ltda. y EIRL); Lofwork (checklist tributario y sucesorio del socio controlador); Activa Tu Empresa / HM Legal (inscripción de acciones heredadas en SpA); Pérez Abogados (sucesión de empresa familiar, donaciones y Ley 21.713); Brokering Abogados (cláusulas de pactos de accionistas); El Oficio / Pablo Manterola (cláusula obligatoria vs. facultativa en sociedades de personas); Abogado Escrituras (patrimonio reservado Art. 150 CC); y Cafore Abogados (modelo de los tres círculos y arquitectura de empresa familiar). Material informativo de carácter general; cada reorganización o acto societario requiere evaluación tributaria y legal específica.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // Data structures using backtick template literals strictly
+    const SIM_RESULTS = {
+      'familia-unida|patrimonio-pasivo': {
+        title: `Sociedad de Responsabilidad Limitada (Ltda.) como Holding Patrimonial`,
+        body: `Para resguardar inmuebles, marcas o ahorros entre familiares con alta confianza, la Limitada ofrece el blindaje más robusto frente a embargos externos: exige unanimidad y escritura pública para modificar estatutos o ceder derechos, impidiendo que un acreedor rematante tome control. Agregue cláusula facultativa de continuidad con herederos, mandatario común (Art. 401 CCom) y segundo representante legal.`
+      },
+      'socios-mixtos|operacion-riesgo': {
+        title: `Arquitectura Dual: Holding Patrimonial (Ltda.) + Operativa (SpA con Pacto)`,
+        body: `Separe el riesgo comercial de los activos estratégicos. Radicar inmuebles y marcas en una Holding Limitada y licenciarlos/arrendarlos a una SpA Operativa (a Valor Normal de Mercado según Art. 64 CT) protege el patrimonio ante demandas laborales o quiebras, mientras el Pacto de Accionistas de la SpA regula Tag-Along, Drag-Along, No Competencia expresa y Buy-Out.`
+      },
+      'controlador-unico|crecimiento-capital': {
+        title: `SpA con Series de Acciones (Voto Múltiple) + Pacto de Accionistas`,
+        body: `La SpA permite al fundador emitir acciones Serie A con voto múltiple y acciones Serie B con preferencia económica para inversionistas o herederos sin ceder el control estratégico. Blindaje indispensable: restricción a la libre transferencia, Right of First Refusal, Vesting para ejecutivos y segundo administrador designado en estatuto.`
+      }
+    };
+
+    const DEATH_PROTOCOLS = {
+      spa: {
+        badge: `No se disuelve · Art. 444 CCom y Art. 103 Ley 18.046`,
+        headline: `La SpA continúa operando; las acciones se transmiten a los herederos`,
+        summary: `La muerte de un accionista —incluso siendo el único dueño— no extingue la SpA. El foco urgente es destrabar la firma bancaria/tributaria y cumplir las formalidades de inscripción hereditaria.`,
+        steps: [
+          `Día 1 · Revisar poderes y firmas: el poder del fallecido caducó (Art. 2163 N° 5 CC). Verificar si existe segundo administrador vigente en estatutos o convocar junta/acuerdo para nombrar reemplazante.`,
+          `Paso 2 · Auditar estatutos y pacto de accionistas: confirmar si existen opciones de Buy-out o derecho preferente de los socios sobrevivientes frente a los herederos (Art. 435 CCom).`,
+          `Paso 3 · Tramitar Posesión Efectiva: ante Registro Civil (sin testamento) o tribunales civiles con patrocinio de abogado (con testamento).`,
+          `Paso 4 · Inscribir en el Registro de Accionistas: exhibir testamento inscrito (si hay), inscripción del auto de posesión efectiva y adjudicación (Art. 44 DS 702 / Art. 13 bis Ley 20.659). La sociedad está obligada a inscribir si se cumplen las formalidades.`,
+          `Paso 5 · Recién entonces modificar estatutos: no se pueden reformar estatutos sin la firma de los nuevos titulares inscritos o sus representantes.`
+        ]
+      },
+      ltda: {
+        badge: `Manda la escritura · Arts. 2103–2104 CC y Art. 4 Ley 3.918`,
+        headline: `Determinar si existe cláusula de continuidad con herederos`,
+        summary: `En la Sociedad Limitada prima lo pactado en la escritura social. Mientras los socios administradores ignoren la muerte, la sociedad sigue operando respecto de operaciones iniciadas.`,
+        steps: [
+          `Día 1 · Leer la cláusula sobre muerte de un socio: verificar si continúa con herederos (obligatoria vs. facultativa), solo entre sobrevivientes o si se disuelve.`,
+          `Paso 2 · Verificar mandatario común (Art. 401 CCom): si los herederos ingresan, deben designar un mandatario común persona natural que los represente ante la sociedad.`,
+          `Paso 3 · Aceptación de calidad de socio (cláusula facultativa): los herederos deben aceptar la herencia y manifestar expresamente su adhesión al contrato social antes de poder ceder sus derechos.`,
+          `Paso 4 · Si los herederos no entran (Art. 2105 CC): solo tienen derecho al valor de la cuota del fallecido según el estado de negocios al saberse la muerte.`,
+          `Paso 5 · Formalidad dentro de 60 días: reducir a escritura pública, inscribir extracto en el Registro de Comercio y publicar una vez en el Diario Oficial (Arts. 350, 354 CCom y Art. 3 Ley 3.918).`
+        ]
+      },
+      eirl: {
+        badge: `Termina por ley · Art. 15 letra e Ley 19.857`,
+        headline: `La EIRL se extingue, con ventana de 1 año mediante gerente común`,
+        summary: `Al no admitir pluralidad de socios, la muerte del titular gatilla la terminación de la EIRL. La ley concede un respiro temporal para evitar el cierre abrupto del negocio.`,
+        steps: [
+          `Paso 1 · Designar gerente común: los herederos pueden nombrar un gerente común para continuar el giro de la empresa hasta por el plazo máximo de 1 año.`,
+          `Paso 2 · Vigilar el vencimiento del año: transcurrido el plazo legal sin reorganización, cesa la responsabilidad limitada frente a terceros.`,
+          `Paso 3 · Respetar legados singulares: valen los legados que el titular haya dejado sobre bienes específicos de la EIRL sin ser afectados por la continuación temporal del giro.`,
+          `Paso 4 · Declarar terminación o transformar/traspasar activos: otorgar escritura pública de terminación, inscribir y publicar, o migrar oportunamente el negocio a una SpA o Ltda.`
+        ]
+      }
+    };
+
+    const FAMILY_REGIMES = {
+      conyugal: {
+        tag: `Riesgo Alto · Régimen supletorio`,
+        title: `Sociedad Conyugal (Art. 1725 N° 5 Código Civil)`,
+        cols: [
+          { label: `Titularidad de acciones/cuotas`, text: `Las adquiridas a título oneroso durante el matrimonio ingresan al haber social común (las previas o heredadas son propias).` },
+          { label: `Efecto ante divorcio`, text: `Se disuelve la comunidad y los bienes se reparten por mitades. Por efecto declarativo (Art. 1344 CC), el ex cónyuge puede adjudicarse derechos sociales.` },
+          { label: `Deudas y acreedores`, text: `Los bienes sociales responden por deudas contraídas por el marido como administrador; alta exposición si no hay separación.` },
+          { label: `Medida de mitigación`, text: `Pactar sustitución a Separación Total de Bienes por escritura pública (Art. 1723 CC) o Participación en los Gananciales.` }
+        ]
+      },
+      art150: {
+        tag: `Escudo Activo · Mujer Trabajadora`,
+        title: `Patrimonio Reservado de la Mujer Casada (Art. 150 Código Civil)`,
+        cols: [
+          { label: `Requisitos copulativos`, text: `Trabajo o industria separada del marido, ingresos reales acreditables y pago con esos fondos dejando declaración expresa en la escritura.` },
+          { label: `Efecto ante divorcio`, text: `La mujer puede renunciar a los gananciales al disolverse la sociedad conyugal, conservando el 100% de sus sociedades o inmuebles.` },
+          { label: `Deudas y acreedores`, text: `Los acreedores del marido no pueden embargar los bienes del Art. 150; administra, vende o grava sin firma marital.` },
+          { label: `Prueba exigida`, text: `Liquidaciones, boletas de honorarios, declaraciones SII e inscripción marginal en el Conservador o estatuto.` }
+        ]
+      },
+      separacion: {
+        tag: `Blindaje Óptimo · Autonomía Plena`,
+        title: `Separación Total de Bienes (Capitulaciones o Art. 1723 CC)`,
+        cols: [
+          { label: `Titularidad de acciones/cuotas`, text: `Cada cónyuge mantiene patrimonio propio exclusivo antes y durante el matrimonio.` },
+          { label: `Efecto ante divorcio`, text: `No existe masa común ganancial que liquidar respecto de acciones o cuotas sociales; el ex cónyuge no ingresa a la sociedad.` },
+          { label: `Deudas y acreedores`, text: `Las deudas personales de un cónyuge no comprometen los activos societarios ni personales del otro (salvo aval o codeuda).` },
+          { label: `Nota sobre Participación`, text: `En Participación en los Gananciales (Ley 19.335), los patrimonios siguen separados durante el matrimonio, compensándose el excedente en dinero al término.` }
+        ]
+      },
+      bienfam: {
+        tag: `Protección Vivienda · Ley 19.335`,
+        title: `Bien Familiar sobre Derechos o Acciones (Art. 146 Código Civil)`,
+        cols: [
+          { label: `Objeto de afectación`, text: `Aplica a derechos sociales o acciones que uno o ambos cónyuges tengan en una sociedad propietaria del inmueble de residencia principal.` },
+          { label: `Limitación de disposición`, text: `Impide enajenar, gravar o prometer gravar las acciones/cuotas o el inmueble sin consentimiento expreso de ambos cónyuges.` },
+          { label: `Defensa frente a terceros`, text: `Otorga beneficio de excusión: obliga a los acreedores a perseguir primero otros bienes del deudor antes del bien afectado.` },
+          { label: `Alcance`, text: `Rige cualquiera sea el régimen patrimonial del matrimonio (incluso en separación total de bienes).` }
+        ]
+      }
+    };
+
+    const CLAUSES_DATA = [
+      {
+        id: `rofr`,
+        name: `Right of First Refusal`,
+        sub: `Derecho de adquisición preferente`,
+        tag: `Control de Ingreso`,
+        desc: `Obliga al accionista que recibe una oferta seria de compra por parte de un tercero externo a ofrecer primero sus acciones a los demás socios, al mismo precio y condiciones.`,
+        why: `Evita que un competidor, un acreedor rematante o un tercero desconocido ingrese a la empresa familiar. Si los socios no ejercen la compra en el plazo fijado, la venta al tercero queda acotada a un periodo breve y nunca por un precio inferior al ofrecido internamente.`,
+        omission: `Cualquier socio disconforme o heredero puede vender su participación a un extraño sin que los fundadores puedan impedirlo.`
+      },
+      {
+        id: `tag`,
+        name: `Tag-Along`,
+        sub: `Derecho de acompañamiento`,
+        tag: `Protección Minoritarios`,
+        desc: `Si el accionista controlador o mayoritario recibe una oferta para vender su paquete accionario a un tercero, los socios minoritarios tienen derecho a exigir que sus acciones también sean compradas al mismo precio y condiciones.`,
+        why: `Protege a los socios minoritarios o ramas familiares no controladoras de quedar atrapados en la sociedad bajo un nuevo dueño desconocido que no eligieron.`,
+        omission: `El controlador vende su participación con prima de control y los minoritarios quedan diluidos o sometidos a un comprador hostil.`
+      },
+      {
+        id: `drag`,
+        name: `Drag-Along`,
+        sub: `Derecho de arrastre`,
+        tag: `Liquidez Estratégica`,
+        desc: `Cláusula espejo del Tag-Along: permite a los accionistas mayoritarios que reciben una oferta por el 100% de la compañía obligar a los minoritarios a vender sus acciones al mismo precio y condiciones.`,
+        why: `Impide que un socio minoritario o heredero obstruccionista bloquee la venta total de la empresa familiar o una fusión estratégica.`,
+        omission: `Un socio con el 5% puede frustrar la venta completa del negocio al exigir un sobreprecio oportunista.`
+      },
+      {
+        id: `shotgun`,
+        name: `Cláusula Shotgun`,
+        sub: `Salida bidireccional (Ruleta rusa)`,
+        tag: `Desbloqueo de Empates`,
+        desc: `Ante un bloqueo irreversible, un socio ofrece vender su participación a los demás a un precio determinado; los destinatarios pueden optar entre comprarle a ese valor o venderle sus propias acciones exactamente al mismo precio por acción.`,
+        why: `Obliga a quien inicia la salida a fijar una valoración justa de mercado, pues sabe que la contraparte puede darle vuelta la oferta y obligarlo a comprar.`,
+        omission: `Las sociedades 50/50 quedan paralizadas indefinidamente cuando se rompe la confianza entre dos socios o hermanos.`
+      },
+      {
+        id: `buyout`,
+        name: `Buy-Out y Supervivencia`,
+        sub: `Opción de compra ante muerte o incapacidad`,
+        tag: `Continuidad Operativa`,
+        desc: `Otorga a la sociedad o a los socios sobrevivientes una opción de compra forzosa sobre las acciones del socio que fallece, cae en quiebra o sufre incapacidad permanente, según una fórmula de valoración preacordada.`,
+        why: `Asegura liquidez justa para la familia o herederos del socio afectado mientras mantiene el control accionario concentrado en quienes operan el negocio. Se complementa con reglas de desempate y arbitraje.`,
+        omission: `La sucesión del socio fallecido queda atrapada con acciones ilíquidas y los sobrevivientes deben negociar bajo presión emocional.`
+      },
+      {
+        id: `nocomp`,
+        name: `No Competencia, Vesting y Anti-dilución`,
+        sub: `Resguardo de Know-How y Capital`,
+        tag: `Exclusivo y Crítico en SpA`,
+        desc: `Prohíbe a los accionistas desarrollar el mismo giro (incluso por interpósita persona o nuevas sociedades) y captar ejecutivos o clientes (Non-solicitation). El Vesting condiciona la consolidación de acciones al paso del tiempo; la anti-dilución protege ante aumentos de capital.`,
+        why: `En una SpA la obligación de no competencia NO va implícita como en la Ltda., por lo que debe pactarse expresamente (extendible tras la salida). Las multas contractuales disuaden el incumplimiento.`,
+        omission: `Un socio puede retirarse con información comercial clave, abrir una empresa competidora al día siguiente y reclutar al equipo clave.`
+      }
+    ];
+
+    const AUDIT_ITEMS = [
+      { id: `chk_1`, area: `Societario`, title: `Segundo representante legal con poderes vigentes`, desc: `Existe al menos un apoderado alternativo con firma autónoma ante bancos, SII y contratos si falta el controlador.` },
+      { id: `chk_2`, area: `Sucesorio`, title: `Cláusula de continuidad y mandatario común en estatutos`, desc: `La Ltda. regula expresamente la muerte del socio (obligatoria/facultativa) y exige mandatario común (Art. 401 CCom).` },
+      { id: `chk_3`, area: `Societario`, title: `Restricciones a transferencia y derecho de preferencia en SpA`, desc: `Los estatutos o pacto impiden el ingreso de terceros rematantes o externos mediante Right of First Refusal.` },
+      { id: `chk_4`, area: `Gobernanza`, title: `Cláusula de no competencia y Buy-out en pacto de socios`, desc: `La SpA contempla prohibición expresa de competir, valoración de acciones y salida ante fallecimiento o incapacidad.` },
+      { id: `chk_5`, area: `Familia`, title: `Régimen patrimonial revisado (Separación o Art. 150 CC)`, desc: `Los socios han resguardado sus participaciones frente a sociedad conyugal o acreditado patrimonio reservado.` },
+      { id: `chk_6`, area: `Familia`, title: `Afectación de Bien Familiar evaluada (Art. 146 CC)`, desc: `Si la vivienda familiar pertenece a una sociedad, se ha evaluado la protección de esas acciones/derechos.` },
+      { id: `chk_7`, area: `Tributario`, title: `Separación de Holding Patrimonial y Sociedad Operativa`, desc: `Inmuebles, marcas INAPI y patentes están aislados del riesgo laboral y crediticio, con contratos de arriendo/licencia.` },
+      { id: `chk_8`, area: `Tributario`, title: `Valor Normal de Mercado y razón de negocios (Art. 64 CT)`, desc: `Aumentos de capital, aportes o traspasos familiares cuentan con respaldo pericial y origen de fondos (Arts. 70–71 LIR).` },
+      { id: `chk_9`, area: `Especiales`, title: `Resguardo de socios menores de edad o en el extranjero`, desc: `Menores cuentan con representación/autorización judicial si procede; no residentes tienen RUT SII, mandato local y apostilla.` },
+      { id: `chk_10`, area: `Sucesorio`, title: `Registro de Accionistas e inscripciones actualizadas`, desc: `El Libro de Accionistas (RES o privado) y el CBR reflejan fielmente las cesiones, poderes y titularidades actuales.` }
+    ];
+
+    let appState = {
+      sim: { socios: `familia-unida`, objetivo: `patrimonio-pasivo`, sucesion: `estandar` },
+      deathTab: `spa`,
+      familyTab: `conyugal`,
+      clauseId: `rofr`,
+      checkedIds: []
+    };
+
+    function updateStructureSim() {
+      const sEl = document.getElementById(`sim-socios`);
+      const oEl = document.getElementById(`sim-objetivo`);
+      const uEl = document.getElementById(`sim-sucesion`);
+      const outEl = document.getElementById(`sim-result`);
+      if (!sEl || !oEl || !uEl || !outEl) return;
+
+      const socios = sEl.value;
+      const objetivo = oEl.value;
+      const sucesion = uEl.value;
+
+      appState.sim = { socios, objetivo, sucesion };
+
+      let recTitle = ``;
+      let recBody = ``;
+      let extraWarning = ``;
+
+      if (objetivo === `operacion-riesgo`) {
+        recTitle = SIM_RESULTS[`socios-mixtos|operacion-riesgo`].title;
+        recBody = SIM_RESULTS[`socios-mixtos|operacion-riesgo`].body;
+      } else if (socios === `familia-unida` && objetivo === `patrimonio-pasivo`) {
+        recTitle = SIM_RESULTS[`familia-unida|patrimonio-pasivo`].title;
+        recBody = SIM_RESULTS[`familia-unida|patrimonio-pasivo`].body;
+      } else if (objetivo === `crecimiento-capital` || socios === `socios-mixtos`) {
+        recTitle = SIM_RESULTS[`controlador-unico|crecimiento-capital`].title;
+        recBody = SIM_RESULTS[`controlador-unico|crecimiento-capital`].body;
+      } else {
+        recTitle = `Estructura Holding (Ltda. o SpA con Voto Múltiple) + Testamento Coordinado`;
+        recBody = `Cuando un fundador concentra activos con herederos múltiples o menores de edad, conviene radicar el patrimonio en una matriz con reglas claras de gobierno, mandatario común y series de acciones diferenciadas.`;
+      }
+
+      if (sucesion === `conyugal`) {
+        extraWarning = `Alerta Conyugal: Con socios casados en sociedad conyugal, evalúe pactar separación total de bienes (Art. 1723 CC) o resguardar aportes bajo Art. 150 CC antes de capitalizar.`;
+      } else if (sucesion === `critico`) {
+        extraWarning = `Alerta de Continuidad: Priorice hoy mismo la designación de un segundo representante legal con firma bancaria y SII autónoma (Art. 2163 N° 5 CC).`;
+      } else {
+        extraWarning = `Cumplimiento SII: Toda transferencia de activos o aumento de capital entre familiares debe documentar Valor Normal de Mercado (Art. 64 CT / Ley 21.713).`;
+      }
+
+      outEl.innerHTML = `
+        <span class="kicker">Recomendación Estructural</span>
+        <h3 style="margin-bottom: var(--space-xs);">${recTitle}</h3>
+        <p style="margin-bottom: var(--space-sm);">${recBody}</p>
+        <p style="font-size: 0.875rem; font-weight: 600; color: var(--secondary); margin: 0;">${extraWarning}</p>
+      `;
+      persistState();
+    }
+
+    function setDeathProtocol(key) {
+      if (!DEATH_PROTOCOLS[key]) return;
+      appState.deathTab = key;
+      const keys = [`spa`, `ltda`, `eirl`];
+      keys.forEach((k) => {
+        const b = document.getElementById(`btn-death-` + k);
+        if (b) {
+          b.classList.toggle(`active`, k === key);
+          b.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+        }
+      });
+
+      const panel = document.getElementById(`death-protocol-panel`);
+      if (!panel) return;
+      const data = DEATH_PROTOCOLS[key];
+      const stepsHtml = data.steps.map((st, idx) => `
+        <div style="display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); padding: var(--space-sm) 0; border-bottom: var(--hairline);">
+          <span class="label-voice" style="color: var(--tertiary); font-variant-numeric: tabular-nums;">0${idx + 1}</span>
+          <span>${st}</span>
+        </div>
+      `).join(``);
+
+      panel.innerHTML = `
+        <div class="callout" style="margin-bottom: var(--space-md);">
+          <span class="tag">${data.badge}</span>
+          <h4 style="font-family: var(--font-headline); font-size: 1.15rem; margin: var(--space-xs) 0;">${data.headline}</h4>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">${data.summary}</p>
+        </div>
+        <div>${stepsHtml}</div>
+      `;
+      persistState();
+    }
+
+    function setFamilyRegime(key) {
+      if (!FAMILY_REGIMES[key]) return;
+      appState.familyTab = key;
+      const keys = [`conyugal`, `art150`, `separacion`, `bienfam`];
+      keys.forEach((k) => {
+        const b = document.getElementById(`btn-fam-` + k);
+        if (b) {
+          b.classList.toggle(`active`, k === key);
+          b.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+        }
+      });
+
+      const panel = document.getElementById(`family-regime-panel`);
+      if (!panel) return;
+      const data = FAMILY_REGIMES[key];
+      const cardsHtml = data.cols.map((c) => `
+        <div class="leaf-panel-subtle">
+          <span class="label-voice" style="color: var(--tertiary); display: block; margin-bottom: var(--space-xs);">${c.label}</span>
+          <p style="font-size: 0.9375rem; margin: 0;">${c.text}</p>
+        </div>
+      `).join(``);
+
+      panel.innerHTML = `
+        <div style="margin-bottom: var(--space-md);">
+          <span class="tag">${data.tag}</span>
+          <h4 style="font-family: var(--font-headline); font-size: 1.2rem; margin: var(--space-xs) 0 0;">${data.title}</h4>
+        </div>
+        <div class="card-inner split-cols">${cardsHtml}</div>
+      `;
+      persistState();
+    }
+
+    function renderClauses(selectedId) {
+      if (selectedId) appState.clauseId = selectedId;
+      const listEl = document.getElementById(`clause-buttons`);
+      const detailEl = document.getElementById(`clause-detail`);
+      if (!listEl || !detailEl) return;
+
+      const activeClause = CLAUSES_DATA.find((c) => c.id === appState.clauseId) || CLAUSES_DATA[0];
+
+      listEl.innerHTML = CLAUSES_DATA.map((c) => `
+        <button type="button"
+          class="clause-item-btn ${c.id === activeClause.id ? `active` : ``}"
+          role="tab"
+          aria-selected="${c.id === activeClause.id ? `true` : `false`}"
+          onclick="renderClauses('${c.id}')">
+          <span>
+            <span class="clause-name">${c.name}</span>
+            <span class="clause-sub">${c.sub}</span>
+          </span>
+          <span class="tag">${c.tag}</span>
+        </button>
+      `).join(``);
+
+      detailEl.innerHTML = `
+        <span class="tag">${activeClause.tag}</span>
+        <h3 style="margin-top: var(--space-sm); margin-bottom: var(--space-xs);">${activeClause.name} — ${activeClause.sub}</h3>
+        <p style="margin-bottom: var(--space-md);"><strong>Mecanismo jurídico:</strong> ${activeClause.desc}</p>
+        <div class="callout callout-positive" style="margin-bottom: var(--space-md);">
+          <strong>Valor en el blindaje patrimonial:</strong> ${activeClause.why}
+        </div>
+        <div class="callout callout-error">
+          <strong>Riesgo si se omite en el pacto:</strong> ${activeClause.omission}
+        </div>
+      `;
+      if (selectedId) persistState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`audit-checklist`);
+      if (!container) return;
+
+      container.innerHTML = AUDIT_ITEMS.map((item) => {
+        const isChecked = appState.checkedIds.includes(item.id);
+        return `
+          <label class="check-row ${isChecked ? `checked` : ``}" for="${item.id}">
+            <input type="checkbox" id="${item.id}" ${isChecked ? `checked` : ``} onchange="toggleAuditItem('${item.id}')">
+            <span>
+              <strong style="display: block; margin-bottom: 2px;">${item.title}</strong>
+              <span style="font-size: 0.875rem; color: var(--on-surface-variant);">${item.desc}</span>
+            </span>
+            <span class="tag ${isChecked ? `tag-positive` : ``}">${item.area}</span>
+          </label>
+        `;
+      }).join(``);
+
+      updateAuditMetrics();
+    }
+
+    function toggleAuditItem(id) {
+      const idx = appState.checkedIds.indexOf(id);
+      if (idx === -1) {
+        appState.checkedIds.push(id);
+      } else {
+        appState.checkedIds.splice(idx, 1);
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    function updateAuditMetrics() {
+      const total = AUDIT_ITEMS.length;
+      const count = appState.checkedIds.length;
+      const pct = Math.round((count / total) * 100);
+
+      const scoreEl = document.getElementById(`audit-score-val`);
+      const countEl = document.getElementById(`audit-count-val`);
+      const labelEl = document.getElementById(`audit-score-label`);
+      const prioEl = document.getElementById(`audit-priority-msg`);
+      const barEl = document.getElementById(`audit-progress-bar`);
+
+      if (scoreEl) scoreEl.textContent = pct + `%`;
+      if (countEl) countEl.textContent = count + ` / ` + total;
+      if (barEl) {
+        barEl.style.width = pct + `%`;
+        barEl.classList.remove(`level-low`, `level-mid`, `level-high`);
+        if (pct >= 80) barEl.classList.add(`level-high`);
+        else if (pct >= 40) barEl.classList.add(`level-mid`);
+        else barEl.classList.add(`level-low`);
+      }
+
+      if (labelEl && prioEl) {
+        if (count === 0) {
+          labelEl.textContent = `Sin verificaciones marcadas aún — marque cada resguardo vigente`;
+          prioEl.textContent = `Exposición alta: revise poderes vigentes y estatutos`;
+        } else if (pct < 50) {
+          labelEl.textContent = `Blindaje Inicial — vulnerabilidad crítica ante contingencias`;
+          prioEl.textContent = `Faltan ` + (total - count) + ` resguardos clave por formalizar`;
+        } else if (pct < 80) {
+          labelEl.textContent = `Blindaje Intermedio — requiere cierre en pactos o SII`;
+          prioEl.textContent = `Faltan ` + (total - count) + ` resguardos para cobertura integral`;
+        } else {
+          labelEl.textContent = `Blindaje Consolidado — cobertura societaria y sucesoria sólida`;
+          prioEl.textContent = `Mantenga revisión periódica ante cambios de socios o patrimonio`;
+        }
+      }
+    }
+
+    function resetDiagnostic(btn) {
+      const feedback = document.getElementById(`audit-feedback`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        if (feedback) feedback.textContent = `Haga clic nuevamente para limpiar las casillas.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Restablecer`;
+      appState.checkedIds = [];
+      renderChecklist();
+      persistState();
+      if (window.lucide) window.lucide.createIcons();
+      if (feedback) feedback.textContent = `Diagnóstico restablecido.`;
+    }
+
+    function exportDiagnosticReport() {
+      const total = AUDIT_ITEMS.length;
+      const count = appState.checkedIds.length;
+      const pct = Math.round((count / total) * 100);
+      const completed = AUDIT_ITEMS.filter((i) => appState.checkedIds.includes(i.id))
+        .map((i) => `  [OK] (${i.area}) ${i.title}`);
+      const pending = AUDIT_ITEMS.filter((i) => !appState.checkedIds.includes(i.id))
+        .map((i) => `  [PENDIENTE] (${i.area}) ${i.title} — ${i.desc}`);
+
+      const content = [
+        `INFORME DE AUDITORÍA DE BLINDAJE PATRIMONIAL Y SUCESORIO (CHILE)`,
+        `================================================================`,
+        `Nivel de preparación actual: ${pct}% (${count} de ${total} resguardos activos)`,
+        `Parámetros del simulador: Socios=${appState.sim.socios} | Prioridad=${appState.sim.objetivo} | Riesgo=${appState.sim.sucesion}`,
+        ``,
+        `RESGUARDOS IMPLEMENTADOS:`,
+        completed.length ? completed.join(`\n`) : `  Ninguno marcado aún.`,
+        ``,
+        `BRECHAS PRIORITARIAS POR RESOLVER:`,
+        pending.length ? pending.join(`\n`) : `  Sin brechas pendientes en este listado base.`,
+        ``,
+        `Nota: Documento orientativo generado desde la herramienta interactiva de gobernanza societaria.`
+      ].join(`\n`);
+
+      const feedback = document.getElementById(`audit-feedback`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `diagnostico-blindaje-patrimonial.txt`
+        });
+        if (feedback) feedback.textContent = `Informe descargado (.txt).`;
+      } else {
+        if (feedback) feedback.textContent = `Exportación disponible solo en entorno activo.`;
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors safely
+        }
+      }
+    }
+
+    function setupScrollReveal() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach((el) => el.classList.add(`visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach((el) => obs.observe(el));
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.sim) appState.sim = saved.sim;
+            if (saved.deathTab && DEATH_PROTOCOLS[saved.deathTab]) appState.deathTab = saved.deathTab;
+            if (saved.familyTab && FAMILY_REGIMES[saved.familyTab]) appState.familyTab = saved.familyTab;
+            if (saved.clauseId) appState.clauseId = saved.clauseId;
+            if (Array.isArray(saved.checkedIds)) appState.checkedIds = saved.checkedIds;
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      const sEl = document.getElementById(`sim-socios`);
+      const oEl = document.getElementById(`sim-objetivo`);
+      const uEl = document.getElementById(`sim-sucesion`);
+      if (sEl && appState.sim.socios) sEl.value = appState.sim.socios;
+      if (oEl && appState.sim.objetivo) oEl.value = appState.sim.objetivo;
+      if (uEl && appState.sim.sucesion) uEl.value = appState.sim.sucesion;
+
+      updateStructureSim();
+      setDeathProtocol(appState.deathTab);
+      setFamilyRegime(appState.familyTab);
+      renderClauses();
+      renderChecklist();
+      setupScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

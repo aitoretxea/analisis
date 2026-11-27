@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Aitoretxea SpA — Soluciones de Patrimonio Familiar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 3. Shared tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.65rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Local derived tokens (using color-mix over palette tokens only) */
+      --navy-brass-text: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --navy-muted-text: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+      --navy-hairline: color-mix(in srgb, var(--outline) 45%, var(--primary));
+      --navy-hover: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+      --scrim: color-mix(in srgb, var(--primary) 42%, transparent);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .title-band :focus-visible,
+    .edge-drawer :focus-visible {
+      outline-color: var(--on-primary);
+    }
+
+    /* Typography helpers */
+    .label-voice {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .headline-caslon {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-caslon {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose-block {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .tabular-fig {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--navy-hover);
+    }
+    .btn-primary:active {
+      background-color: var(--on-surface);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+    .btn-on-navy {
+      background-color: var(--on-primary);
+      color: var(--primary);
+      border-color: var(--on-primary);
+      font-weight: 600;
+    }
+    .btn-on-navy:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-outline-navy {
+      background-color: transparent;
+      color: var(--on-primary);
+      border-color: var(--navy-brass-text);
+    }
+    .btn-outline-navy:hover {
+      background-color: var(--navy-hover);
+    }
+
+    /* Tags (squared brass stamp, never pills) */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background-color: transparent;
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .stamp-tag-green {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* Band 1: Navy Title Band (Header - static) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+    }
+    .title-band-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .masthead-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--navy-hairline);
+      margin-bottom: var(--space-xl);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .brand-monogram {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--outline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      color: var(--navy-brass-text);
+      flex-shrink: 0;
+    }
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      color: var(--on-primary);
+      letter-spacing: 0.01em;
+    }
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-brass-text);
+    }
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--navy-hairline);
+      border-radius: var(--rounded);
+    }
+    .lang-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      color: var(--navy-muted-text);
+      border: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .lang-btn[aria-pressed="true"] {
+      background-color: var(--outline);
+      color: var(--primary);
+    }
+    .lang-btn:hover:not([aria-pressed="true"]) {
+      color: var(--on-primary);
+      background-color: var(--navy-hover);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--navy-brass-text);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.07;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0;
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--navy-brass-text);
+    }
+    .title-band h1 .brass-emphasis {
+      color: var(--navy-brass-text);
+    }
+    .title-band .lede {
+      color: var(--navy-muted-text);
+      font-size: clamp(1.05rem, 1rem + 0.35vw, 1.2rem);
+      line-height: 1.6;
+      max-width: 58ch;
+      margin: var(--space-lg) 0 var(--space-xl) 0;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .hero-plate-card {
+      border: 1px solid var(--navy-hairline);
+      background-color: var(--navy-hover);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .hero-plate-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--navy-muted-text);
+      border-top: 1px solid var(--navy-hairline);
+      padding-top: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Band 2: Statement KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .figure-delta {
+      color: var(--tertiary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.45;
+      margin-top: var(--space-xs);
+    }
+
+    /* Section Head (Brass top rule + pale hairline under) */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .section-head-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .section-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    /* Asymmetric split layout */
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .asymmetric-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Editorial Macro Architectural Plates */
+    .plate-frame {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .plate-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background-color: var(--background);
+      border: var(--hairline);
+    }
+    .plate-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Comparison Schedule & Tables */
+    .schedule-table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.charter-table thead th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+    table.charter-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.charter-table tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+    .td-muted {
+      color: var(--on-surface-variant);
+    }
+    .td-num {
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive 8-Dimension Explorer */
+    .dimension-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .dimension-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .dim-btn {
+      min-height: 48px;
+      padding: var(--space-md);
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .dim-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .dim-btn[aria-selected="true"] {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      border-left: 3px solid var(--primary);
+    }
+    .dim-btn-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      color: var(--tertiary);
+    }
+    .dim-btn[aria-selected="true"] .dim-btn-code {
+      color: var(--primary);
+    }
+    .dim-btn-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .dim-detail-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .dim-actions-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .callout-note {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Filter Pills (squared tabs per Charter) & Specialties Grid */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .filter-tab:hover {
+      background-color: var(--surface-container);
+    }
+    .filter-tab[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .specialty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .specialty-item {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .specialty-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .specialty-name {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+    .specialty-pillar {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* 7-Step Methodology Strip */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Tools Section */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .tool-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .form-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .form-control,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .form-select {
+      padding-right: var(--space-xl);
+    }
+    .form-textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+    .form-control:focus-visible,
+    .form-select:focus-visible,
+    .form-textarea:focus-visible {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .triage-result-box {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Checklist items */
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Progressive disclosure (Editorial Principles & Roadmap) */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--brass-rule);
+    }
+    .accordion-item {
+      border-bottom: var(--hairline);
+      background-color: var(--surface-container-low);
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .accordion-trigger:hover {
+      background-color: var(--surface-container);
+    }
+    .accordion-body {
+      padding: 0 var(--space-lg) var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+    .accordion-body[hidden] {
+      display: none;
+    }
+
+    /* Quotes */
+    .charter-quote {
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      margin: 0;
+    }
+    .charter-quote p {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.45rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .charter-quote footer {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+
+    /* Contact Form & Feedback states */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .status-banner {
+      padding: var(--space-md);
+      border-left: 3px solid var(--secondary);
+      background-color: var(--surface-container);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .status-banner.is-error {
+      border-left-color: var(--error);
+      background-color: var(--surface-container-low);
+      color: var(--error);
+    }
+    .status-banner[hidden] {
+      display: none;
+    }
+    .brief-ready-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .brief-ready-stack[hidden] {
+      display: none;
+    }
+    .brief-preview {
+      background-color: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      white-space: pre-wrap;
+      color: var(--on-surface);
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    /* Edge-Frame Tab Navigator (Navegador de solapa en el borde del marco) */
+    .edge-tab-trigger {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 90;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--outline);
+      border-right: none;
+      border-radius: var(--rounded) 0 0 var(--rounded);
+      padding: var(--space-md) var(--space-sm);
+      min-width: 44px;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      box-shadow: 0 2px 10px var(--scrim);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .edge-tab-trigger:hover {
+      background-color: var(--navy-hover);
+    }
+    .edge-tab-label {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy-brass-text);
+    }
+    .edge-scrim {
+      position: fixed;
+      inset: 0;
+      background-color: var(--scrim);
+      z-index: 95;
+    }
+    .edge-scrim[hidden] {
+      display: none;
+    }
+    .edge-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(340px, 88vw);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-left: 2px solid var(--outline);
+      z-index: 100;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      overflow-y: auto;
+      transform: translateX(0);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .edge-drawer[hidden] {
+      display: none;
+    }
+    .edge-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--navy-hairline);
+    }
+    .edge-nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .edge-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-primary);
+      text-decoration: none;      border-left: 2px solid transparent;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .edge-nav-link:hover,
+    .edge-nav-link.is-active {
+      background-color: var(--navy-hover);
+      border-left-color: var(--outline);
+    }
+    .edge-nav-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--navy-brass-text);
+    }
+
+    /* Footer */
+    .charter-footer {
+      border-top: var(--brass-rule);
+      background-color: var(--surface-container);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    /* Container Query adaptation inside tools */
+    @container (min-width: 440px) {
+      .triage-inputs-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 439px) {
+      .triage-inputs-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 820px) {
+      .hero-grid,
+      .asymmetric-grid,
+      .asymmetric-grid-reverse,
+      .dimension-layout,
+      .contact-grid,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .title-band {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+      .tool-panel,
+      .dim-detail-panel {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .edge-tab-trigger {
+        top: auto;
+        bottom: 18%;
+        transform: none;
+        min-height: 104px;
+        padding: var(--space-sm) var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Edge-Frame Tab Navigator (Navegador de solapa en el borde del marco) -->
+  <button
+    type="button"
+    class="edge-tab-trigger"
+    id="edge-nav-open"
+    aria-controls="edge-nav-drawer"
+    aria-expanded="false"
+    onclick="toggleEdgeNav(true)"
+  >
+    <i data-lucide="panel-right-open" aria-hidden="true"></i>
+    <span class="edge-tab-label" data-i18n="edgeTabLabel">Índice · Navegación</span>
+  </button>
+
+  <div class="edge-scrim" id="edge-nav-scrim" hidden onclick="toggleEdgeNav(false)"></div>
+
+  <nav
+    class="edge-drawer"
+    id="edge-nav-drawer"
+    aria-label="Navegación estructural de Aitoretxea SpA"
+    hidden
+  >
+    <div>
+      <div class="edge-drawer-header">
+        <div>
+          <div class="brand-name">Aitoretxea SpA</div>
+          <div class="brand-sub" data-i18n="drawerSub">Carta Institucional · Chile</div>
+        </div>
+        <button
+          type="button"
+          class="btn btn-outline-navy"
+          id="edge-nav-close"
+          onclick="toggleEdgeNav(false)"
+          aria-label="Cerrar menú"
+          style="min-width:44px; padding: var(--space-xs) var(--space-sm);"
+        >
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <ul class="edge-nav-list" style="margin-top: var(--space-md);">
+        <li><a class="edge-nav-link" href="#sec-proposito" onclick="navigateToSection(event, 'sec-proposito')"><span data-i18n="nav01">Enfoque y Realidad Sucesoria</span><span class="edge-nav-idx">01</span></a></li>
+        <li><a class="edge-nav-link" href="#sec-dimensiones" onclick="navigateToSection(event, 'sec-dimensiones')"><span data-i18n="nav02">Concepto Amplio de Patrimonio</span><span class="edge-nav-idx">02</span></a></li>
+        <li><a class="edge-nav-link" href="#sec-servicios" onclick="navigateToSection(event, 'sec-servicios')"><span data-i18n="nav03">Ámbitos y Metodología</span><span class="edge-nav-idx">03</span></a></li>
+        <li><a class="edge-nav-link" href="#sec-herramientas" onclick="navigateToSection(event, 'sec-herramientas')"><span data-i18n="nav04">Herramientas de Diagnóstico</span><span class="edge-nav-idx">04</span></a></li>
+        <li><a class="edge-nav-link" href="#sec-editorial" onclick="navigateToSection(event, 'sec-editorial')"><span data-i18n="nav05">Ética y Hoja de Ruta Digital</span><span class="edge-nav-idx">05</span></a></li>
+        <li><a class="edge-nav-link" href="#sec-transparencia" onclick="navigateToSection(event, 'sec-transparencia')"><span data-i18n="nav06">Transparencia Registral</span><span class="edge-nav-idx">06</span></a></li>
+        <li><a class="edge-nav-link" href="#sec-contacto" onclick="navigateToSection(event, 'sec-contacto')"><span data-i18n="nav07">Canal de Consulta</span><span class="edge-nav-idx">07</span></a></li>
+      </ul>
+    </div>
+
+    <div style="border-top: 1px solid var(--navy-hairline); padding-top: var(--space-md); display:flex; flex-direction:column; gap:var(--space-md);">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+        <span class="brand-sub" data-i18n="langLabel">Idioma</span>
+        <div class="lang-switch" role="group" aria-label="Selector de idioma">
+          <button type="button" class="lang-btn" id="drawer-lang-es" aria-pressed="true" onclick="setLanguage('es')">ES</button>
+          <button type="button" class="lang-btn" id="drawer-lang-en" aria-pressed="false" onclick="setLanguage('en')">EN</button>
+        </div>
+      </div>
+      <a class="btn btn-on-navy" href="#sec-contacto" onclick="navigateToSection(event, 'sec-contacto')" style="width:100%;">
+        <span data-i18n="drawerCta">Preparar Consulta Confidencial</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Band 1: Full-Bleed Deep Navy Title Band (static header) -->
+  <header class="title-band" id="top">
+    <div class="title-band-inner">
+      <div class="masthead-bar">
+        <div class="brand-lockup">
+          <div class="brand-monogram" aria-hidden="true">A</div>
+          <div class="brand-meta">
+            <span class="brand-name">Aitoretxea SpA</span>
+            <span class="brand-sub" data-i18n="mastheadSub">Sociedad Patrimonial · Chile · RUT 77.909.872-9</span>
+          </div>
+        </div>
+        <div class="masthead-actions">
+          <div class="lang-switch" role="group" aria-label="Selector bilingüe Español e Inglés">
+            <button type="button" class="lang-btn" id="top-lang-es" aria-pressed="true" onclick="setLanguage('es')">ES</button>
+            <button type="button" class="lang-btn" id="top-lang-en" aria-pressed="false" onclick="setLanguage('en')">EN</button>
+          </div>
+          <button type="button" class="btn btn-outline-navy" onclick="toggleEdgeNav(true)">
+            <i data-lucide="menu" aria-hidden="true"></i>
+            <span data-i18n="menuBtn">Índice</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <p class="hero-kicker" data-i18n="heroKicker">Gestión, Protección y Continuidad Intergeneracional</p>
+          <h1 data-i18n="heroTitle">Soluciones de Patrimonio Familiar con <span class="brass-emphasis">Enfoque Humano</span> y Multidisciplinario</h1>
+          <p class="lede" data-i18n="heroLede">
+            Aitoretxea SpA es una sociedad patrimonial chilena dedicada a la administración ordenada, ética y sostenible de legados familiares, herencias indivisas y dimensiones patrimoniales materiales e inmateriales, con especial atención a la cohesión entre generaciones.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#sec-herramientas" class="btn btn-on-navy" onclick="navigateToSection(event, 'sec-herramientas')">
+              <i data-lucide="compass" aria-hidden="true"></i>
+              <span data-i18n="heroCtaPrimary">Evaluar Situación Patrimonial</span>
+            </a>
+            <a href="#sec-dimensiones" class="btn btn-outline-navy" onclick="navigateToSection(event, 'sec-dimensiones')">
+              <span data-i18n="heroCtaSecondary">Explorar las 8 Dimensiones</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Architectural & Macro Line Plate (grounded visual, zero external stock claims) -->
+        <figure class="hero-plate-card" style="margin:0;">
+          <svg
+            viewBox="0 0 420 290"
+            class="plate-svg"
+            style="background-color: var(--primary); border-color: var(--navy-hairline);"
+            role="img"
+            aria-label="Lámina arquitectónica de proporciones patrimoniales y continuidad"
+          >
+            <defs>
+              <pattern id="draftGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--navy-hairline)" stroke-width="0.6" opacity="0.45"/>
+              </pattern>
+            </defs>
+            <rect width="420" height="290" fill="url(#draftGrid)"/>
+            <!-- Architectural elevation & concentric governance rings -->
+            <rect x="28" y="28" width="364" height="234" fill="none" stroke="var(--outline)" stroke-width="1"/>
+            <line x1="28" y1="210" x2="392" y2="210" stroke="var(--navy-brass-text)" stroke-width="1.2"/>
+            <!-- Classical porch columns representing structural stewardship -->
+            <rect x="76" y="88" width="268" height="122" fill="none" stroke="var(--on-primary)" stroke-width="1" opacity="0.75"/>
+            <polygon points="62,88 210,42 358,88" fill="none" stroke="var(--outline)" stroke-width="1.4"/>
+            <line x1="112" y1="88" x2="112" y2="210" stroke="var(--on-primary)" stroke-width="1" opacity="0.55"/>
+            <line x1="162" y1="88" x2="162" y2="210" stroke="var(--on-primary)" stroke-width="1" opacity="0.55"/>
+            <line x1="258" y1="88" x2="258" y2="210" stroke="var(--on-primary)" stroke-width="1" opacity="0.55"/>
+            <line x1="308" y1="88" x2="308" y2="210" stroke="var(--on-primary)" stroke-width="1" opacity="0.55"/>
+            <!-- Macro compass & genealogical rings -->
+            <circle cx="210" cy="148" r="46" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5"/>
+            <circle cx="210" cy="148" r="30" fill="none" stroke="var(--navy-muted-text)" stroke-width="0.9" stroke-dasharray="3 3"/>
+            <circle cx="210" cy="148" r="14" fill="none" stroke="var(--on-primary)" stroke-width="1"/>
+            <line x1="210" y1="92" x2="210" y2="204" stroke="var(--outline)" stroke-width="0.9" opacity="0.8"/>
+            <line x1="154" y1="148" x2="266" y2="148" stroke="var(--outline)" stroke-width="0.9" opacity="0.8"/>
+            <text x="210" y="242" text-anchor="middle" fill="var(--navy-brass-text)" font-family="Inter, sans-serif" font-size="10" letter-spacing="2.2">ETXEA · CONTINUIDAD · RIGOR</text>
+          </svg>
+          <figcaption class="hero-plate-caption">
+            <span data-i18n="heroPlateTitle">Lámina I · Arquitectura de Resguardo</span>
+            <span class="tabular-fig">2024–2026</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Band 2: Statement KPI Row -->
+    <section aria-label="Indicadores institucionales documentados" class="kpi-grid">
+      <article class="figure-card">
+        <p class="label-voice" data-i18n="kpi1Label">Núcleo Operativo Declarado</p>
+        <div class="figure-value" data-i18n="kpi1Value">Herencias Indivisas</div>
+        <div class="figure-delta" data-i18n="kpi1Delta">Patrimonio familiar, bienes raíces y coordinación de múltiples herederos</div>
+      </article>
+      <article class="figure-card">
+        <p class="label-voice" data-i18n="kpi2Label">Especialidades en LinkedIn</p>
+        <div class="figure-value tabular-fig">20</div>
+        <div class="figure-delta" data-i18n="kpi2Delta">Ámbitos declarados en planificación, gobernanza, mediación y títulos</div>
+      </article>
+      <article class="figure-card">
+        <p class="label-voice" data-i18n="kpi3Label">Dimensiones del Patrimonio</p>
+        <div class="figure-value tabular-fig">8</div>
+        <div class="figure-delta" data-i18n="kpi3Delta">Integra activos físicos, derechos jurídicos, cultura, historia y genealogía</div>
+      </article>
+      <article class="figure-card">
+        <p class="label-voice" data-i18n="kpi4Label">Respaldo Multidisciplinario</p>
+        <div class="figure-value" style="font-size: clamp(1.35rem, 1.1rem + 0.7vw, 1.75rem);" data-i18n="kpi4Value">Aitoretxea y Asociados</div>
+        <div class="figure-delta" data-i18n="kpi4Delta">Sociedad de servicios profesionales declarada como apoyo técnico</div>
+      </article>
+    </section>
+
+    <!-- Section 01: Propósito y Tensión Sucesoria -->
+    <section id="sec-proposito" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-meta">
+          <span class="section-index" data-i18n="sec01Idx">01 · Propósito Institucional</span>
+          <span class="stamp-tag" data-i18n="sec01Tag">Enfoque Orientado a Soluciones</span>
+        </div>
+        <h2 class="headline-caslon" data-i18n="sec01Title">Por qué la complejidad sucesoria exige método, discreción y gobierno familiar</h2>
+      </div>
+
+      <div class="asymmetric-grid">
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <p class="prose-block" data-i18n="sec01P1">
+            Las sucesiones hereditarias y los patrimonios familiares compartidos rara vez fracasan por falta de valor intrínseco. Suelen tensionarse cuando convergen universalidades de bienes indivisos, múltiples coherederos con realidades personales y económicas disímiles, documentación dispersa y ausencia de protocolos claros de administración.
+          </p>
+          <p class="prose-muted" data-i18n="sec01P2">
+            La experiencia práctica en procesos sucesorios complejos demuestra que el rigor ético reside en hallar y estructurar soluciones integrales con discreción —sin dramatismo, sin exposición de asuntos privados y diferenciando con precisión los derechos hereditarios de los activos societarios.
+          </p>
+          <blockquote class="charter-quote">
+            <p data-i18n="quoteMain">«El patrimonio no es solamente aquello que poseemos. También es aquello que sabemos, construimos, protegemos, transmitimos y somos capaces de convertir en valor.»</p>
+            <footer data-i18n="quoteMainCite">Definición conceptual de trabajo · Aitoretxea SpA</footer>
+          </blockquote>
+        </div>
+
+        <!-- Macro detail illustration: Archival Ledger & Seal -->
+        <figure class="plate-frame" style="margin:0;">
+          <svg viewBox="0 0 380 260" class="plate-svg" role="img" aria-label="Detalle macro de folio documental y partición patrimonial">
+            <rect width="380" height="260" fill="var(--background)"/>
+            <!-- Ledger leaves -->
+            <rect x="34" y="28" width="150" height="204" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <rect x="196" y="28" width="150" height="204" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="190" y1="22" x2="190" y2="238" stroke="var(--primary)" stroke-width="2"/>
+            <!-- Ruled lines on left leaf -->
+            <line x1="50" y1="54" x2="168" y2="54" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="50" y1="78" x2="168" y2="78" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="50" y1="98" x2="168" y2="98" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="50" y1="118" x2="152" y2="118" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="50" y1="146" x2="168" y2="146" stroke="var(--outline)" stroke-width="1"/>
+            <line x1="50" y1="166" x2="140" y2="166" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="50" y1="186" x2="160" y2="186" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- Structural partition diagram on right leaf -->
+            <rect x="214" y="50" width="114" height="44" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1"/>
+            <rect x="214" y="106" width="52" height="52" fill="none" stroke="var(--secondary)" stroke-width="1.2"/>
+            <rect x="276" y="106" width="52" height="52" fill="none" stroke="var(--outline)" stroke-width="1.2"/>
+            <circle cx="271" cy="194" r="18" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+            <circle cx="271" cy="194" r="6" fill="var(--outline)"/>
+            <text x="109" y="45" text-anchor="middle" fill="var(--tertiary)" font-family="Inter, sans-serif" font-size="8" font-weight="600" letter-spacing="1.4">REGISTRO Y TÍTULOS</text>
+            <text x="271" y="76" text-anchor="middle" fill="var(--primary)" font-family="Inter, sans-serif" font-size="8" font-weight="600" letter-spacing="1.2">MASA INDIVISA</text>
+          </svg>
+          <figcaption class="plate-caption">
+            <strong data-i18n="plate01Head">Lámina II · Detalle macro de ordenamiento documental</strong>
+            <span data-i18n="plate01Desc">Separación entre titularidad jurídica, administración de comunidad hereditaria y resguardo histórico.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="schedule-table-wrap">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th data-i18n="tblColAxis">Eje de Gestión</th>
+              <th data-i18n="tblColFrag">Inercia Fragmentada</th>
+              <th data-i18n="tblColAito">Enfoque Aitoretxea SpA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-i18n="cmpR1Title">Titularidad y activos</strong></td>
+              <td class="td-muted" data-i18n="cmpR1Frag">Confusión entre bienes de herencias indivisas, derechos personales y estructuras societarias.</td>
+              <td data-i18n="cmpR1Aito">Inventario documentado, estudios de títulos y separación estricta entre masa hereditaria y capital social.</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="cmpR2Title">Relación entre coherederos</strong></td>
+              <td class="td-muted" data-i18n="cmpR2Frag">Decisiones reactivas ante asimetrías de información, vulnerabilidades o desacuerdos familiares.</td>
+              <td data-i18n="cmpR2Aito">Mediación colaborativa, protocolos familiares y coordinación respetuosa de realidades diversas.</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="cmpR3Title">Visión del valor</strong></td>
+              <td class="td-muted" data-i18n="cmpR3Frag">Reducción exclusiva a liquidación inmediata o rentabilidad financiera de corto plazo.</td>
+              <td data-i18n="cmpR3Aito">Comprensión amplia del patrimonio: bienes raíces, intangibles, memoria, cultura y continuidad generacional.</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="cmpR4Title">Discreción y trato</strong></td>
+              <td class="td-muted" data-i18n="cmpR4Frag">Exposición innecesaria de conflictos o manejo informal de antecedentes sensibles.</td>
+              <td data-i18n="cmpR4Aito">Reserva estricta, sobriedad documental y acompañamiento multidisciplinario legal, financiero y social.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 02: Taxonomía Amplia del Patrimonio (8 Dimensiones Interactivas) -->
+    <section id="sec-dimensiones" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-meta">
+          <span class="section-index" data-i18n="sec02Idx">02 · Concepto Amplio de Patrimonio</span>
+          <span class="stamp-tag stamp-tag-green" data-i18n="sec02Tag">Explorador Interactivo · 8 Dimensiones</span>
+        </div>
+        <h2 class="headline-caslon" data-i18n="sec02Title">Más allá de la propiedad física: ocho dimensiones patrimoniales diferenciadas</h2>
+        <p class="prose-muted" data-i18n="sec02Sub">
+          Seleccione una dimensión para examinar su alcance, ejemplos documentados y el régimen de resguardo requerido sin confundir la naturaleza jurídica de cada derecho.
+        </p>
+      </div>
+
+      <div class="dimension-layout">
+        <div class="dimension-list" role="tablist" aria-label="Dimensiones del patrimonio" id="dimension-tabs"></div>
+
+        <article class="dim-detail-panel" id="dimension-detail" role="tabpanel" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="label-voice" id="dim-detail-code">DIMENSIÓN 01</span>
+            <span class="stamp-tag" id="dim-detail-regime">Régimen patrimonial</span>
+          </div>
+          <h3 class="headline-caslon" style="font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.85rem);" id="dim-detail-title">Material</h3>
+          <p class="prose-block" id="dim-detail-desc"></p>
+          <div class="callout-note" id="dim-detail-note"></div>
+          <div>
+            <p class="label-voice" style="margin-bottom:var(--space-xs);" data-i18n="dimCycleLabel">Ciclo de gestión aplicable</p>
+            <div class="dim-actions-strip" id="dim-detail-actions"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 03: Especialización Operativa (20 Especialidades) y Metodología -->
+    <section id="sec-servicios" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-meta">
+          <span class="section-index" data-i18n="sec03Idx">03 · Capacidades y Ámbitos Declarados</span>
+          <span class="stamp-tag" data-i18n="sec03Tag">Especialización vs. Visión Amplia</span>
+        </div>
+        <h2 class="headline-caslon" data-i18n="sec03Title">Veinte ámbitos declarados en cuatro pilares operativos</h2>
+        <p class="prose-muted" data-i18n="sec03Sub">
+          Distinguimos entre nuestra especialización operativa visible —gestión patrimonial familiar, sucesoria e inmobiliaria— y nuestra visión patrimonial amplia. Filtre los ámbitos listados en la ficha institucional de LinkedIn según su foco de necesidad.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar especialidades por pilar" id="specialty-filters">
+        <button type="button" class="filter-tab" data-filter="all" aria-pressed="true" onclick="filterSpecialties('all')" data-i18n="fltAll">Todas (20)</button>
+        <button type="button" class="filter-tab" data-filter="sucesiones" aria-pressed="false" onclick="filterSpecialties('sucesiones')" data-i18n="fltSuc">Sucesiones y Gobernanza</button>
+        <button type="button" class="filter-tab" data-filter="inmuebles" aria-pressed="false" onclick="filterSpecialties('inmuebles')" data-i18n="fltInm">Inmuebles y Títulos</button>
+        <button type="button" class="filter-tab" data-filter="mediacion" aria-pressed="false" onclick="filterSpecialties('mediacion')" data-i18n="fltMed">Mediación y Apoyo</button>
+        <button type="button" class="filter-tab" data-filter="comunidad" aria-pressed="false" onclick="filterSpecialties('comunidad')" data-i18n="fltCom">Educación y Comunidad</button>
+      </div>
+
+      <div class="specialty-grid" id="specialty-grid"></div>
+
+      <div class="callout-note" style="border-left-color: var(--tertiary);">
+        <strong data-i18n="scopeCaveatTitle">Criterio de veracidad y habilitaciones:</strong>
+        <span data-i18n="scopeCaveatBody">
+          Estas especialidades corresponden a ámbitos declarados en la página de empresa de LinkedIn. La ejecución efectiva de prestaciones que requieren habilitación legal o profesional específica se articula mediante especialistas acreditados y el apoyo declarado de Aitoretxea y Asociados. Aitoretxea SpA no declara intermediación financiera ni administración de fondos sujeta a registro de la CMF.
+        </span>
+      </div>
+
+      <!-- 7-Step Multidisciplinary Method -->
+      <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+        <h3 class="subhead-caslon" data-i18n="methodTitle">Método de trabajo en siete fases</h3>
+        <div class="steps-grid" id="method-steps-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 04: Herramientas Interactivas Operativas -->
+    <section id="sec-herramientas" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-meta">
+          <span class="section-index" data-i18n="sec04Idx">04 · Herramientas de Orientación</span>
+          <span class="stamp-tag stamp-tag-green" data-i18n="sec04Tag">Operativas · Guardado Local en Sesión</span>
+        </div>
+        <h2 class="headline-caslon" data-i18n="sec04Title">Instrumentos prácticos para ordenar antecedentes antes de consultar</h2>
+        <p class="prose-muted" data-i18n="sec04Sub">
+          Estas herramientas operan íntegramente en su navegador para ayudarle a estructurar su diagnóstico preliminar y verificar su carpeta documental, sin enviar datos personales a servidores externos.
+        </p>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Tool 1: Guided Complexity & Roadmap Triage -->
+        <article class="tool-panel">
+          <div>
+            <p class="label-voice" data-i18n="tool1Kicker">Herramienta 01</p>
+            <h3 class="subhead-caslon" style="margin-top:var(--space-xs);" data-i18n="tool1Title">Orientador de Complejidad Sucesoria y Patrimonial</h3>
+          </div>
+
+          <div class="triage-inputs-grid">
+            <div class="form-field">
+              <label class="form-label" for="triage-nature" data-i18n="lblNature">Naturaleza principal del caso</label>
+              <select class="form-select" id="triage-nature" onchange="updateTriage()">
+                <option value="herencia" data-i18n-opt="optHerencia">Herencia indivisa con múltiples coherederos</option>
+                <option value="inmueble" data-i18n-opt="optInmueble">Bien raíz patrimonial / regularización de títulos</option>
+                <option value="gobernanza" data-i18n-opt="optGobernanza">Sociedad familiar y protocolo de gobernanza</option>
+                <option value="cultural" data-i18n-opt="optCultural">Archivo histórico, cultural o genealógico</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="triage-heirs" data-i18n="lblHeirs">Partes o coherederos involucrados</label>
+              <select class="form-select" id="triage-heirs" onchange="updateTriage()">
+                <option value="1-2" data-i18n-opt="optHeirs1">1 a 2 titulares / sucesión directa</option>
+                <option value="3-6" data-i18n-opt="optHeirs2">3 a 6 coherederos o socios familiares</option>
+                <option value="7+" data-i18n-opt="optHeirs3">7 o más partes / realidades diversas</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="triage-docs" data-i18n="lblDocs">Estado documental y registral</label>
+              <select class="form-select" id="triage-docs" onchange="updateTriage()">
+                <option value="ordenado" data-i18n-opt="optDocs1">Antecedentes ordenados y vigentes</option>
+                <option value="parcial" data-i18n-opt="optDocs2">Documentación parcial o desactualizada</option>
+                <option value="disperso" data-i18n-opt="optDocs3">Títulos dispersos / sin inventario formal</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="triage-consensus" data-i18n="lblConsensus">Dinámica de acuerdos</label>
+              <select class="form-select" id="triage-consensus" onchange="updateTriage()">
+                <option value="alineado" data-i18n-opt="optCons1">Disposición colaborativa</option>
+                <option value="diferencias" data-i18n-opt="optCons2">Diferencias de criterio o prioridad</option>
+                <option value="complejo" data-i18n-opt="optCons3">Conflicto activo o tutela especial requerida</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="triage-result-box" id="triage-output" aria-live="polite">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <span class="label-voice" data-i18n="triageBadgeLabel">Nivel de prioridad sugerido</span>
+              <span class="stamp-tag" id="triage-level-tag">Intermedio</span>
+            </div>
+            <p style="margin:0; font-weight:600;" id="triage-summary-title"></p>
+            <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);" id="triage-summary-body"></p>
+            <ul id="triage-priorities" style="margin:0; padding-left:1.2rem; font-size:0.9rem;"></ul>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="applyTriageToContact()">
+              <i data-lucide="arrow-down-right" aria-hidden="true"></i>
+              <span data-i18n="btnSendToBrief">Trasladar al Formulario de Consulta</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="downloadTriageReport()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span data-i18n="btnDownloadTriage">Descargar Hoja (.txt)</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Tool 2: Documentary Readiness Checklist -->
+        <article class="tool-panel">
+          <div>
+            <p class="label-voice" data-i18n="tool2Kicker">Herramienta 02</p>
+            <h3 class="subhead-caslon" style="margin-top:var(--space-xs);" data-i18n="tool2Title">Lista de Verificación Documental Preliminar</h3>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="label-voice" data-i18n="checklistProgressLabel">Preparación de antecedentes</span>
+              <span class="label-voice tabular-fig" id="checklist-pct">0% (0/6)</span>
+            </div>
+            <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="checklist-progressbar">
+              <div class="progress-bar-fill" id="checklist-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="checklist-items" id="checklist-container"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);" data-i18n="checklistNote">
+              No adjunte documentos reservados aquí; úselo solo como guía privada.
+            </span>
+            <button type="button" class="btn btn-secondary" id="btn-reset-checklist" onclick="resetChecklist(this)">
+              <span data-i18n="btnResetChecklist">Reiniciar lista</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 05: Ética, Biblioteca y Hoja de Ruta Digital -->
+    <section id="sec-editorial" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-meta">
+          <span class="section-index" data-i18n="sec05Idx">05 · Ética, Narrativa y Biblioteca Digital</span>
+          <span class="stamp-tag" data-i18n="sec05Tag">Capas Informativas</span>
+        </div>
+        <h2 class="headline-caslon" data-i18n="sec05Title">Principios editoriales de discreción, sobriedad y arquitectura de conocimiento</h2>
+      </div>
+
+      <div class="asymmetric-grid-reverse">
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <blockquote class="charter-quote">
+            <p data-i18n="quoteNarrative">«No contar lo privado para demostrar experiencia. Demostrar experiencia mediante la calidad del análisis, la profundidad del conocimiento y la utilidad de las soluciones.»</p>
+            <footer data-i18n="quoteNarrativeCite">Fórmula narrativa rectora · Aitoretxea SpA</footer>
+          </blockquote>
+          <p class="prose-muted" data-i18n="sec05P1">
+            La plataforma digital en diseño combina una dimensión institucional —identidad, propósito y servicios verificables— con una dimensión intelectual y editorial concebida como revista de análisis, laboratorio de ideas y biblioteca documental de acceso ordenado.
+          </p>
+        </div>
+
+        <div class="accordion-list" id="editorial-accordions"></div>
+      </div>
+    </section>
+
+    <!-- Section 06: Transparencia Registral y Fuentes Verificadas -->
+    <section id="sec-transparencia" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-meta">
+          <span class="section-index" data-i18n="sec06Idx">06 · Rigor Documental y Fuentes</span>
+          <span class="stamp-tag" data-i18n="sec06Tag">Auditoría de Evidencia Pública</span>
+        </div>
+        <h2 class="headline-caslon" data-i18n="sec06Title">Identificación institucional y límites expresos de evidencia</h2>
+        <p class="prose-muted" data-i18n="sec06Sub">
+          En estricto respeto documental, distinguimos los antecedentes declarados en fuentes públicas de aquellos aspectos sujetos a confirmación registral oficial o reserva familiar.
+        </p>
+      </div>
+
+      <div class="schedule-table-wrap">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th data-i18n="trColAspect">Antecedente</th>
+              <th data-i18n="trColData">Dato Documentado</th>
+              <th data-i18n="trColStatus">Estado de Verificación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-i18n="trR1A">Razón social y RUT</strong></td>
+              <td class="tabular-fig">AITORETXEA SpA · RUT 77.909.872-9 (Chile)</td>
+              <td class="td-muted" data-i18n="trR1S">Informado por fuentes secundarias; confirmar vigencia mediante certificado oficial SII.</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="trR2A">Inicio tributario y código</strong></td>
+              <td data-i18n="trR2D">09/03/2024 · Código 949909 (Otras asociaciones n.c.p.) · Pro Pyme 14D</td>
+              <td class="td-muted" data-i18n="trR2S">Dato tributario preliminar de directorios secundarios; no agota el objeto social inscrito.</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="trR3A">Domicilios informados</strong></td>
+              <td data-i18n="trR3D">Los Lagos (Región de Los Ríos) / Lo Barnechea y Gran Santiago (RM)</td>
+              <td class="td-muted" data-i18n="trR3S">Discrepancia no resuelta entre directorios secundarios y perfil; verificar domicilio legal vigente.</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="trR4A">Fuente institucional principal</strong></td>
+              <td>linkedin.com/company/aitoretxea-spa (Sector: Fideicomisos y patrimonio)</td>
+              <td class="td-muted" data-i18n="trR4S">Fuente preferente de la persona jurídica; perfil /in/aitoretxea-spa es complementario.</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="trR5A">Sociedad de apoyo declarada</strong></td>
+              <td data-i18n="trR5D">Aitoretxea y Asociados · Miembro visible: Mario Aguirre Tagle</td>
+              <td class="td-muted" data-i18n="trR5S">Mencionada en LinkedIn; relación societaria exacta sujeta a revisión de estatutos.</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="trR6A">Titularidad y regulación CMF</strong></td>
+              <td data-i18n="trR6D">Separación estricta entre derechos hereditarios y capital de la SpA</td>
+              <td class="td-muted" data-i18n="trR6S">Sin autorización CMF verificada para intermediación financiera o gestión de fondos.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-md); background-color:var(--surface-container-low); border:var(--hairline); padding:var(--space-md) var(--space-lg);">
+        <div>
+          <p class="label-voice" data-i18n="refLinkLabel">Canal Institucional Verificado en LinkedIn</p>
+          <p style="margin: var(--space-xs) 0 0 0; font-weight:600;">linkedin.com/company/aitoretxea-spa/</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" onclick="copyReferenceUrl('linkedin.com/company/aitoretxea-spa/', 'copy-company-msg')">
+            <i data-lucide="copy" aria-hidden="true"></i>
+            <span data-i18n="btnCopyLinkedIn">Copiar dirección LinkedIn</span>
+          </button>
+          <span id="copy-company-msg" class="label-voice" style="color:var(--secondary);" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 07: Canal de Consulta Confidencial (Conversion Funnel) -->
+    <section id="sec-contacto" class="section-block reveal-section">
+      <div class="section-head">
+        <div class="section-head-meta">
+          <span class="section-index" data-i18n="sec07Idx">07 · Canal de Contacto y Minuta Confidencial</span>
+          <span class="stamp-tag stamp-tag-green" data-i18n="sec07Tag">Conversión Responsable</span>
+        </div>
+        <h2 class="headline-caslon" data-i18n="sec07Title">Prepare una minuta confidencial de consulta</h2>
+        <p class="prose-muted" data-i18n="sec07Sub">
+          Complete los antecedentes generales sin incluir datos bancarios, claves ni identificadores privados de terceros. Este módulo genera una minuta estructurada lista para descargar o copiar hacia el canal institucional en LinkedIn.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <form id="contact-form" class="tool-panel" onsubmit="handleContactSubmit(event)" novalidate>
+          <div class="triage-inputs-grid">
+            <div class="form-field">
+              <label class="form-label" for="cf-name" data-i18n="cfNameLbl">Nombre o referencia de contacto *</label>
+              <input class="form-control" type="text" id="cf-name" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="cf-email" data-i18n="cfEmailLbl">Correo electrónico de respuesta *</label>
+              <input class="form-control" type="email" id="cf-email" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="triage-inputs-grid">
+            <div class="form-field">
+              <label class="form-label" for="cf-topic" data-i18n="cfTopicLbl">Ámbito principal de consulta</label>
+              <select class="form-select" id="cf-topic">
+                <option value="herencias" data-i18n-opt="cfOpt1">Administración de herencias indivisas</option>
+                <option value="gobernanza" data-i18n-opt="cfOpt2">Gobernanza y protocolos familiares</option>
+                <option value="inmuebles" data-i18n-opt="cfOpt3">Bienes raíces patrimoniales y títulos</option>
+                <option value="mediacion" data-i18n-opt="cfOpt4">Mediación colaborativa de conflictos</option>
+                <option value="cultural" data-i18n-opt="cfOpt5">Patrimonio histórico, cultural o genealógico</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="cf-region" data-i18n="cfRegionLbl">Ubicación o jurisdicción de referencia</label>
+              <input class="form-control" type="text" id="cf-region" data-i18n-ph="cfRegionPh" placeholder="Ej.: Región Metropolitana / Los Ríos">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="cf-summary" data-i18n="cfSummaryLbl">Síntesis del requerimiento (mínimo 20 caracteres, sin datos sensibles) *</label>
+            <textarea class="form-textarea" id="cf-summary" required></textarea>
+          </div>
+
+          <label class="check-row" for="cf-privacy">
+            <input type="checkbox" id="cf-privacy" required>
+            <span style="font-size:0.875rem;" data-i18n="cfPrivacyLbl">
+              Entiendo que este sitio estático estructura mi minuta localmente sin transmitirla a terceros y omito datos reservados de coherederos o terceros.
+            </span>
+          </label>
+
+          <div id="cf-feedback" class="status-banner" hidden aria-live="polite"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="file-text" aria-hidden="true"></i>
+              <span data-i18n="cfSubmitBtn">Generar Minuta de Consulta</span>
+            </button>
+          </div>
+        </form>
+
+        <aside class="tool-panel" aria-label="Salida de minuta y canales">
+          <div>
+            <p class="label-voice" data-i18n="briefOutKicker">Salida Operativa</p>
+            <h3 class="subhead-caslon" style="margin-top:var(--space-xs);" data-i18n="briefOutTitle">Minuta Estructurada para Envío</h3>
+          </div>
+
+          <div id="brief-empty" class="callout-note" data-i18n="briefEmptyMsg">
+            Complete el formulario o traslade su evaluación desde la Herramienta 01 para generar aquí una minuta lista para descargar o copiar.
+          </div>
+
+          <div id="brief-ready" class="brief-ready-stack" hidden>
+            <pre class="brief-preview" id="brief-preview-text"></pre>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="downloadBriefTxt()">
+                <i data-lucide="download" aria-hidden="true"></i>
+                <span data-i18n="btnDownloadBrief">Descargar Minuta (.txt)</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="copyBriefText()">
+                <i data-lucide="copy" aria-hidden="true"></i>
+                <span data-i18n="btnCopyBrief">Copiar Texto</span>
+              </button>
+            </div>
+            <span id="brief-copy-status" class="label-voice" style="color:var(--secondary);" aria-live="polite"></span>
+          </div>
+
+          <div style="border-top:var(--hairline); padding-top:var(--space-md); display:flex; flex-direction:column; gap:var(--space-xs);">
+            <p class="label-voice" data-i18n="channelNoteTitle">Canal institucional documentado</p>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);" data-i18n="channelNoteBody">
+              LinkedIn de empresa: linkedin.com/company/aitoretxea-spa/ · Perfil complementario: linkedin.com/in/aitoretxea-spa/
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="charter-footer">
+    <div class="footer-inner">
+      <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+        <div class="brand-name" style="color:var(--on-surface); font-family:var(--font-headline);">Aitoretxea SpA</div>
+        <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant); max-width:60ch;" data-i18n="footerSummary">
+          Compilación institucional basada exclusivamente en los antecedentes públicos y lineamientos editoriales autorizados del cuaderno de trabajo (corte: 26 de noviembre de 2026). Sin información familiar reservada expuesta.
+        </p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+        <p class="label-voice" data-i18n="footerIdentityTitle">Nota de identidad visual</p>
+        <p style="margin:0; font-size:0.85rem; color:var(--on-surface-variant);" data-i18n="footerIdentityBody">
+          Al no existir un manual gráfico corporativo ni sitio web previo en las fuentes, esta edición adopta una composición tipográfica sobria en azul marino, latón y papel crema acorde a los principios de discreción y rigor de la organización.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    const I18N = {
+      es: {
+        edgeTabLabel: `Índice · Navegación`,
+        drawerSub: `Carta Institucional · Chile`,
+        nav01: `Enfoque y Realidad Sucesoria`,
+        nav02: `Concepto Amplio de Patrimonio`,
+        nav03: `Ámbitos y Metodología`,
+        nav04: `Herramientas de Diagnóstico`,
+        nav05: `Ética y Hoja de Ruta Digital`,
+        nav06: `Transparencia Registral`,
+        nav07: `Canal de Consulta`,
+        langLabel: `Idioma`,
+        drawerCta: `Preparar Consulta Confidencial`,
+        mastheadSub: `Sociedad Patrimonial · Chile · RUT 77.909.872-9`,
+        menuBtn: `Índice`,
+        heroKicker: `Gestión, Protección y Continuidad Intergeneracional`,
+        heroTitle: `Soluciones de Patrimonio Familiar con <span class="brass-emphasis">Enfoque Humano</span> y Multidisciplinario`,
+        heroLede: `Aitoretxea SpA es una sociedad patrimonial chilena dedicada a la administración ordenada, ética y sostenible de legados familiares, herencias indivisas y dimensiones patrimoniales materiales e inmateriales, con especial atención a la cohesión entre generaciones.`,
+        heroCtaPrimary: `Evaluar Situación Patrimonial`,
+        heroCtaSecondary: `Explorar las 8 Dimensiones`,
+        heroPlateTitle: `Lámina I · Arquitectura de Resguardo`,
+        kpi1Label: `Núcleo Operativo Declarado`,
+        kpi1Value: `Herencias Indivisas`,
+        kpi1Delta: `Patrimonio familiar, bienes raíces y coordinación de múltiples herederos`,
+        kpi2Label: `Especialidades en LinkedIn`,
+        kpi2Delta: `Ámbitos declarados en planificación, gobernanza, mediación y títulos`,
+        kpi3Label: `Dimensiones del Patrimonio`,
+        kpi3Delta: `Integra activos físicos, derechos jurídicos, cultura, historia y genealogía`,
+        kpi4Label: `Respaldo Multidisciplinario`,
+        kpi4Value: `Aitoretxea y Asociados`,
+        kpi4Delta: `Sociedad de servicios profesionales declarada como apoyo técnico`,
+        sec01Idx: `01 · Propósito Institucional`,
+        sec01Tag: `Enfoque Orientado a Soluciones`,
+        sec01Title: `Por qué la complejidad sucesoria exige método, discreción y gobierno familiar`,
+        sec01P1: `Las sucesiones hereditarias y los patrimonios familiares compartidos rara vez fracasan por falta de valor intrínseco. Suelen tensionarse cuando convergen universalidades de bienes indivisos, múltiples coherederos con realidades personales y económicas disímiles, documentación dispersa y ausencia de protocolos claros de administración.`,
+        sec01P2: `La experiencia práctica en procesos sucesorios complejos demuestra que el rigor ético reside en hallar y estructurar soluciones integrales con discreción —sin dramatismo, sin exposición de asuntos privados y diferenciando con precisión los derechos hereditarios de los activos societarios.`,
+        quoteMain: `«El patrimonio no es solamente aquello que poseemos. También es aquello que sabemos, construimos, protegemos, transmitimos y somos capaces de convertir en valor.»`,
+        quoteMainCite: `Definición conceptual de trabajo · Aitoretxea SpA`,
+        plate01Head: `Lámina II · Detalle macro de ordenamiento documental`,
+        plate01Desc: `Separación entre titularidad jurídica, administración de comunidad hereditaria y resguardo histórico.`,
+        tblColAxis: `Eje de Gestión`,
+        tblColFrag: `Inercia Fragmentada`,
+        tblColAito: `Enfoque Aitoretxea SpA`,
+        cmpR1Title: `Titularidad y activos`,
+        cmpR1Frag: `Confusión entre bienes de herencias indivisas, derechos personales y estructuras societarias.`,
+        cmpR1Aito: `Inventario documentado, estudios de títulos y separación estricta entre masa hereditaria y capital social.`,
+        cmpR2Title: `Relación entre coherederos`,
+        cmpR2Frag: `Decisiones reactivas ante asimetrías de información, vulnerabilidades o desacuerdos familiares.`,
+        cmpR2Aito: `Mediación colaborativa, protocolos familiares y coordinación respetuosa de realidades diversas.`,
+        cmpR3Title: `Visión del valor`,
+        cmpR3Frag: `Reducción exclusiva a liquidación inmediata o rentabilidad financiera de corto plazo.`,
+        cmpR3Aito: `Comprensión amplia del patrimonio: bienes raíces, intangibles, memoria, cultura y continuidad generacional.`,
+        cmpR4Title: `Discreción y trato`,
+        cmpR4Frag: `Exposición innecesaria de conflictos o manejo informal de antecedentes sensibles.`,
+        cmpR4Aito: `Reserva estricta, sobriedad documental y acompañamiento multidisciplinario legal, financiero y social.`,
+        sec02Idx: `02 · Concepto Amplio de Patrimonio`,
+        sec02Tag: `Explorador Interactivo · 8 Dimensiones`,
+        sec02Title: `Más allá de la propiedad física: ocho dimensiones patrimoniales diferenciadas`,
+        sec02Sub: `Seleccione una dimensión para examinar su alcance, ejemplos documentados y el régimen de resguardo requerido sin confundir la naturaleza jurídica de cada derecho.`,
+        dimCycleLabel: `Ciclo de gestión aplicable`,
+        sec03Idx: `03 · Capacidades y Ámbitos Declarados`,
+        sec03Tag: `Especialización vs. Visión Amplia`,
+        sec03Title: `Veinte ámbitos declarados en cuatro pilares operativos`,
+        sec03Sub: `Distinguimos entre nuestra especialización operativa visible —gestión patrimonial familiar, sucesoria e inmobiliaria— y nuestra visión patrimonial amplia. Filtre los ámbitos listados en la ficha institucional de LinkedIn según su foco de necesidad.`,
+        fltAll: `Todas (20)`,
+        fltSuc: `Sucesiones y Gobernanza`,
+        fltInm: `Inmuebles y Títulos`,
+        fltMed: `Mediación y Apoyo`,
+        fltCom: `Educación y Comunidad`,
+        scopeCaveatTitle: `Criterio de veracidad y habilitaciones:`,
+        scopeCaveatBody: `Estas especialidades corresponden a ámbitos declarados en la página de empresa de LinkedIn. La ejecución efectiva de prestaciones que requieren habilitación legal o profesional específica se articula mediante especialistas acreditados y el apoyo declarado de Aitoretxea y Asociados. Aitoretxea SpA no declara intermediación financiera ni administración de fondos sujeta a registro de la CMF.`,
+        methodTitle: `Método de trabajo en siete fases`,
+        sec04Idx: `04 · Herramientas de Orientación`,
+        sec04Tag: `Operativas · Guardado Local en Sesión`,
+        sec04Title: `Instrumentos prácticos para ordenar antecedentes antes de consultar`,
+        sec04Sub: `Estas herramientas operan íntegramente en su navegador para ayudarle a estructurar su diagnóstico preliminar y verificar su carpeta documental, sin enviar datos personales a servidores externos.`,
+        tool1Kicker: `Herramienta 01`,
+        tool1Title: `Orientador de Complejidad Sucesoria y Patrimonial`,
+        lblNature: `Naturaleza principal del caso`,
+        optHerencia: `Herencia indivisa con múltiples coherederos`,
+        optInmueble: `Bien raíz patrimonial / regularización de títulos`,
+        optGobernanza: `Sociedad familiar y protocolo de gobernanza`,
+        optCultural: `Archivo histórico, cultural o genealógico`,
+        lblHeirs: `Partes o coherederos involucrados`,
+        optHeirs1: `1 a 2 titulares / sucesión directa`,
+        optHeirs2: `3 a 6 coherederos o socios familiares`,
+        optHeirs3: `7 o más partes / realidades diversas`,
+        lblDocs: `Estado documental y registral`,
+        optDocs1: `Antecedentes ordenados y vigentes`,
+        optDocs2: `Documentación parcial o desactualizada`,
+        optDocs3: `Títulos dispersos / sin inventario formal`,
+        lblConsensus: `Dinámica de acuerdos`,
+        optCons1: `Disposición colaborativa`,
+        optCons2: `Diferencias de criterio o prioridad`,
+        optCons3: `Conflicto activo o tutela especial requerida`,
+        triageBadgeLabel: `Nivel de prioridad sugerido`,
+        btnSendToBrief: `Trasladar al Formulario de Consulta`,
+        btnDownloadTriage: `Descargar Hoja (.txt)`,
+        tool2Kicker: `Herramienta 02`,
+        tool2Title: `Lista de Verificación Documental Preliminar`,
+        checklistProgressLabel: `Preparación de antecedentes`,
+        checklistNote: `No adjunte documentos reservados aquí; úselo solo como guía privada.`,
+        btnResetChecklist: `Reiniciar lista`,
+        btnResetConfirm: `Confirmar reinicio`,
+        sec05Idx: `05 · Ética, Narrativa y Biblioteca Digital`,
+        sec05Tag: `Capas Informativas`,
+        sec05Title: `Principios editoriales de discreción, sobriedad y arquitectura de conocimiento`,
+        quoteNarrative: `«No contar lo privado para demostrar experiencia. Demostrar experiencia mediante la calidad del análisis, la profundidad del conocimiento y la utilidad de las soluciones.»`,
+        quoteNarrativeCite: `Fórmula narrativa rectora · Aitoretxea SpA`,
+        sec05P1: `La plataforma digital en diseño combina una dimensión institucional —identidad, propósito y servicios verificables— con una dimensión intelectual y editorial concebida como revista de análisis, laboratorio de ideas y biblioteca documental de acceso ordenado.`,
+        sec06Idx: `06 · Rigor Documental y Fuentes`,
+        sec06Tag: `Auditoría de Evidencia Pública`,
+        sec06Title: `Identificación institucional y límites expresos de evidencia`,
+        sec06Sub: `En estricto respeto documental, distinguimos los antecedentes declarados en fuentes públicas de aquellos aspectos sujetos a confirmación registral oficial o reserva familiar.`,
+        trColAspect: `Antecedente`,
+        trColData: `Dato Documentado`,
+        trColStatus: `Estado de Verificación`,
+        trR1A: `Razón social y RUT`,
+        trR1S: `Informado por fuentes secundarias; confirmar vigencia mediante certificado oficial SII.`,
+        trR2A: `Inicio tributario y código`,
+        trR2D: `09/03/2024 · Código 949909 (Otras asociaciones n.c.p.) · Pro Pyme 14D`,
+        trR2S: `Dato tributario preliminar de directorios secundarios; no agota el objeto social inscrito.`,
+        trR3A: `Domicilios informados`,
+        trR3D: `Los Lagos (Región de Los Ríos) / Lo Barnechea y Gran Santiago (RM)`,
+        trR3S: `Discrepancia no resuelta entre directorios secundarios y perfil; verificar domicilio legal vigente.`,
+        trR4A: `Fuente institucional principal`,
+        trR4S: `Fuente preferente de la persona jurídica; perfil /in/aitoretxea-spa es complementario.`,
+        trR5A: `Sociedad de apoyo declarada`,
+        trR5D: `Aitoretxea y Asociados · Miembro visible: Mario Aguirre Tagle`,
+        trR5S: `Mencionada en LinkedIn; relación societaria exacta sujeta a revisión de estatutos.`,
+        trR6A: `Titularidad y regulación CMF`,
+        trR6D: `Separación estricta entre derechos hereditarios y capital de la SpA`,
+        trR6S: `Sin autorización CMF verificada para intermediación financiera o gestión de fondos.`,
+        refLinkLabel: `Canal Institucional Verificado en LinkedIn`,
+        btnCopyLinkedIn: `Copiar dirección LinkedIn`,
+        copiedMsg: `Dirección copiada al portapapeles`,
+        sec07Idx: `07 · Canal de Contacto y Minuta Confidencial`,
+        sec07Tag: `Conversión Responsable`,
+        sec07Title: `Prepare una minuta confidencial de consulta`,
+        sec07Sub: `Complete los antecedentes generales sin incluir datos bancarios, claves ni identificadores privados de terceros. Este módulo genera una minuta estructurada lista para descargar o copiar hacia el canal institucional en LinkedIn.`,
+        cfNameLbl: `Nombre o referencia de contacto *`,
+        cfEmailLbl: `Correo electrónico de respuesta *`,
+        cfTopicLbl: `Ámbito principal de consulta`,
+        cfOpt1: `Administración de herencias indivisas`,
+        cfOpt2: `Gobernanza y protocolos familiares`,
+        cfOpt3: `Bienes raíces patrimoniales y títulos`,
+        cfOpt4: `Mediación colaborativa de conflictos`,
+        cfOpt5: `Patrimonio histórico, cultural o genealógico`,
+        cfRegionLbl: `Ubicación o jurisdicción de referencia`,
+        cfRegionPh: `Ej.: Región Metropolitana / Los Ríos`,
+        cfSummaryLbl: `Síntesis del requerimiento (mínimo 20 caracteres, sin datos sensibles) *`,
+        cfPrivacyLbl: `Entiendo que este sitio estático estructura mi minuta localmente sin transmitirla a terceros y omito datos reservados de coherederos o terceros.`,
+        cfSubmitBtn: `Generar Minuta de Consulta`,
+        briefOutKicker: `Salida Operativa`,
+        briefOutTitle: `Minuta Estructurada para Envío`,
+        briefEmptyMsg: `Complete el formulario o traslade su evaluación desde la Herramienta 01 para generar aquí una minuta lista para descargar o copiar.`,
+        btnDownloadBrief: `Descargar Minuta (.txt)`,
+        btnCopyBrief: `Copiar Texto`,
+        channelNoteTitle: `Canal institucional documentado`,
+        channelNoteBody: `LinkedIn de empresa: linkedin.com/company/aitoretxea-spa/ · Perfil complementario: linkedin.com/in/aitoretxea-spa/`,
+        footerSummary: `Compilación institucional basada exclusivamente en los antecedentes públicos y lineamientos editoriales autorizados del cuaderno de trabajo (corte: 26 de noviembre de 2026). Sin información familiar reservada expuesta.`,
+        footerIdentityTitle: `Nota de identidad visual`,
+        footerIdentityBody: `Al no existir un manual gráfico corporativo ni sitio web previo en las fuentes, esta edición adopta una composición tipográfica sobria en azul marino, latón y papel crema acorde a los principios de discreción y rigor de la organización.`
+      },
+      en: {
+        edgeTabLabel: `Index · Navigation`,
+        drawerSub: `Institutional Charter · Chile`,
+        nav01: `Focus & Succession Reality`,
+        nav02: `Broad Concept of Patrimony`,
+        nav03: `Scopes & Methodology`,
+        nav04: `Diagnostic Tools`,
+        nav05: `Ethics & Digital Roadmap`,
+        nav06: `Registry Transparency`,
+        nav07: `Inquiry Channel`,
+        langLabel: `Language`,
+        drawerCta: `Prepare Confidential Inquiry`,
+        mastheadSub: `Patrimonial Company · Chile · Tax ID 77.909.872-9`,
+        menuBtn: `Index`,
+        heroKicker: `Stewardship, Protection & Intergenerational Continuity`,
+        heroTitle: `Family Patrimony Solutions with a <span class="brass-emphasis">Human</span> and Multidisciplinary Approach`,
+        heroLede: `Aitoretxea SpA is a Chilean patrimonial company dedicated to the orderly, ethical, and sustainable stewardship of family legacies, undivided estates, and tangible and intangible patrimonial dimensions, with special care for cohesion across generations.`,
+        heroCtaPrimary: `Assess Patrimonial Situation`,
+        heroCtaSecondary: `Explore the 8 Dimensions`,
+        heroPlateTitle: `Plate I · Stewardship Architecture`,
+        kpi1Label: `Declared Operational Core`,
+        kpi1Value: `Undivided Estates`,
+        kpi1Delta: `Family patrimony, real estate, and multi-heir coordination`,
+        kpi2Label: `LinkedIn Specialties`,
+        kpi2Delta: `Declared scopes across planning, governance, mediation, and titles`,
+        kpi3Label: `Patrimonial Dimensions`,
+        kpi3Delta: `Integrates physical assets, legal rights, culture, history, and genealogy`,
+        kpi4Label: `Multidisciplinary Support`,
+        kpi4Value: `Aitoretxea y Asociados`,
+        kpi4Delta: `Active professional services firm declared as technical support`,
+        sec01Idx: `01 · Institutional Purpose`,
+        sec01Tag: `Solution-Oriented Approach`,
+        sec01Title: `Why succession complexity requires method, discretion, and family governance`,
+        sec01P1: `Hereditary estates and shared family legacies rarely falter for lack of intrinsic value. Tension arises when undivided estates, multiple co-heirs with contrasting personal and economic realities, scattered records, and an absence of clear administration protocols converge.`,
+        sec01P2: `Practical experience in complex succession processes shows that ethical rigor lies in designing comprehensive solutions with discretion — without theatrics, without exposing private matters, and by strictly separating hereditary rights from corporate assets.`,
+        quoteMain: `“Patrimony is not only what we own. It is also what we know, build, protect, pass on, and are able to turn into lasting value.”`,
+        quoteMainCite: `Working conceptual definition · Aitoretxea SpA`,
+        plate01Head: `Plate II · Macro detail of documentary organization`,
+        plate01Desc: `Separation between legal title, undivided estate administration, and historical stewardship.`,
+        tblColAxis: `Management Axis`,
+        tblColFrag: `Fragmented Inertia`,
+        tblColAito: `Aitoretxea SpA Approach`,
+        cmpR1Title: `Ownership and assets`,
+        cmpR1Frag: `Confusion between undivided estate property, personal rights, and corporate equity.`,
+        cmpR1Aito: `Documented inventory, title studies, and strict separation between estate mass and company capital.`,
+        cmpR2Title: `Co-heir relations`,
+        cmpR2Frag: `Reactive decisions amid information asymmetries, vulnerabilities, or family disagreements.`,
+        cmpR2Aito: `Collaborative mediation, family protocols, and respectful coordination of diverse realities.`,
+        cmpR3Title: `Perspective on value`,
+        cmpR3Frag: `Narrow reduction to immediate liquidation or short-term financial return.`,
+        cmpR3Aito: `Broad understanding of patrimony: real property, intangibles, memory, culture, and continuity.`,
+        cmpR4Title: `Discretion and conduct`,
+        cmpR4Frag: `Unnecessary exposure of conflicts or informal handling of sensitive records.`,
+        cmpR4Aito: `Strict confidentiality, documentary restraint, and multidisciplinary legal, financial, and social coordination.`,
+        sec02Idx: `02 · Broad Concept of Patrimony`,
+        sec02Tag: `Interactive Explorer · 8 Dimensions`,
+        sec02Title: `Beyond physical ownership: eight distinct dimensions of patrimony`,
+        sec02Sub: `Select a dimension to inspect its scope, documented examples, and required stewardship regime without conflating the legal nature of each right.`,
+        dimCycleLabel: `Applicable stewardship cycle`,
+        sec03Idx: `03 · Declared Capabilities & Scopes`,
+        sec03Tag: `Operational Core vs. Broad Vision`,
+        sec03Title: `Twenty declared scopes across four operational pillars`,
+        sec03Sub: `We distinguish between our visible operational specialization — family patrimony, succession, and real estate management — and our broader patrimonial vision. Filter the scopes listed on our LinkedIn company profile by focus area.`,
+        fltAll: `All (20)`,
+        fltSuc: `Succession & Governance`,
+        fltInm: `Real Estate & Titles`,
+        fltMed: `Mediation & Support`,
+        fltCom: `Education & Community`,
+        scopeCaveatTitle: `Accuracy and licensing criteria:`,        scopeCaveatBody: `These specialties reflect scopes declared on the LinkedIn company page. Services requiring specific legal or professional licensing are coordinated through accredited specialists and the declared support of Aitoretxea y Asociados. Aitoretxea SpA does not claim CMF-regulated financial intermediation or fund management.`,
+        methodTitle: `Seven-phase working methodology`,
+        sec04Idx: `04 · Orientation Tools`,
+        sec04Tag: `Client-Side · Session State Saved`,
+        sec04Title: `Practical instruments to structure records prior to consultation`,
+        sec04Sub: `These tools run entirely in your browser to help frame a preliminary diagnostic and verify documentary readiness, without transmitting personal records to external servers.`,
+        tool1Kicker: `Tool 01`,
+        tool1Title: `Succession & Patrimonial Complexity Guide`,
+        lblNature: `Primary nature of the matter`,
+        optHerencia: `Undivided estate with multiple co-heirs`,
+        optInmueble: `Heritage real estate / title regularization`,
+        optGobernanza: `Family company & governance protocol`,
+        optCultural: `Historical, cultural, or genealogical archive`,
+        lblHeirs: `Involved parties or co-heirs`,
+        optHeirs1: `1 to 2 holders / direct succession`,
+        optHeirs2: `3 to 6 co-heirs or family partners`,
+        optHeirs3: `7 or more parties / diverse realities`,
+        lblDocs: `Documentary and registry status`,
+        optDocs1: `Records organized and up to date`,
+        optDocs2: `Partial or outdated documentation`,
+        optDocs3: `Scattered titles / no formal inventory`,
+        lblConsensus: `Agreement dynamics`,
+        optCons1: `Collaborative disposition`,
+        optCons2: `Differences in criteria or priorities`,
+        optCons3: `Active conflict or special representation needed`,
+        triageBadgeLabel: `Suggested priority level`,
+        btnSendToBrief: `Transfer to Consultation Form`,
+        btnDownloadTriage: `Download Sheet (.txt)`,
+        tool2Kicker: `Tool 02`,
+        tool2Title: `Preliminary Documentary Readiness Checklist`,
+        checklistProgressLabel: `Record preparation`,
+        checklistNote: `Do not attach confidential files here; use strictly as a private guide.`,
+        btnResetChecklist: `Reset checklist`,
+        btnResetConfirm: `Confirm reset`,
+        sec05Idx: `05 · Ethics, Narrative & Digital Library`,
+        sec05Tag: `Information Layers`,
+        sec05Title: `Editorial principles of discretion, restraint, and knowledge architecture`,
+        quoteNarrative: `“Do not disclose private stories to prove experience. Demonstrate experience through the quality of analysis, depth of knowledge, and usefulness of solutions.”`,
+        quoteNarrativeCite: `Guiding narrative formula · Aitoretxea SpA`,
+        sec05P1: `The planned digital platform pairs an institutional dimension — verified identity, mission, and services — with an editorial and intellectual dimension conceived as an analytical journal, ideas laboratory, and structured documentary library.`,
+        sec06Idx: `06 · Documentary Rigor & Sources`,
+        sec06Tag: `Public Evidence Audit`,
+        sec06Title: `Institutional identification and explicit evidentiary boundaries`,
+        sec06Sub: `In strict documentary fidelity, we separate records observed in public directories from matters pending official registry certificates or held under family confidentiality.`,
+        trColAspect: `Record`,
+        trColData: `Documented Information`,
+        trColStatus: `Verification Status`,
+        trR1A: `Legal name & Tax ID`,
+        trR1S: `Reported by secondary registries; confirm active standing via official SII certificate.`,
+        trR2A: `Tax start & activity code`,
+        trR2D: `09/03/2024 · Code 949909 (Other associations n.e.c.) · Pro Pyme 14D`,
+        trR2S: `Preliminary tax figure from secondary directories; does not exhaust corporate bylaws.`,
+        trR3A: `Reported addresses`,
+        trR3D: `Los Lagos (Los Ríos Region) / Lo Barnechea & Greater Santiago (RM)`,
+        trR3S: `Unresolved discrepancy across secondary listings; verify official registered address.`,
+        trR4A: `Primary institutional source`,
+        trR4S: `Preferred corporate entity source; /in/aitoretxea-spa is complementary.`,
+        trR5A: `Declared support entity`,
+        trR5D: `Aitoretxea y Asociados · Visible member: Mario Aguirre Tagle`,
+        trR5S: `Cited on LinkedIn; exact corporate relationship pending bylaw review.`,
+        trR6A: `Ownership & CMF regulation`,
+        trR6D: `Strict separation between hereditary rights and SpA capital`,
+        trR6S: `No CMF authorization verified for financial intermediation or fund management.`,
+        refLinkLabel: `Verified LinkedIn Institutional Channel`,
+        btnCopyLinkedIn: `Copy LinkedIn Address`,
+        copiedMsg: `Address copied to clipboard`,
+        sec07Idx: `07 · Contact Channel & Confidential Brief`,
+        sec07Tag: `Responsible Conversion`,
+        sec07Title: `Prepare a confidential consultation brief`,
+        sec07Sub: `Enter general background without bank details, credentials, or third-party private identifiers. This module builds a structured brief ready to download or copy for the institutional LinkedIn channel.`,
+        cfNameLbl: `Contact name or reference *`,
+        cfEmailLbl: `Reply email address *`,
+        cfTopicLbl: `Primary inquiry area`,
+        cfOpt1: `Undivided estate administration`,
+        cfOpt2: `Family governance and protocols`,
+        cfOpt3: `Heritage real estate and titles`,
+        cfOpt4: `Collaborative conflict mediation`,
+        cfOpt5: `Historical, cultural, or genealogical patrimony`,
+        cfRegionLbl: `Reference location or jurisdiction`,
+        cfRegionPh: `E.g.: Metropolitan Region / Los Ríos`,
+        cfSummaryLbl: `Summary of inquiry (minimum 20 characters, no sensitive personal data) *`,
+        cfPrivacyLbl: `I understand this static page builds my brief locally without transmitting it to third parties, and I omit confidential co-heir data.`,
+        cfSubmitBtn: `Generate Consultation Brief`,
+        briefOutKicker: `Operational Output`,
+        briefOutTitle: `Structured Brief Ready to Send`,
+        briefEmptyMsg: `Complete the form or transfer your assessment from Tool 01 to generate a downloadable or copyable brief here.`,
+        btnDownloadBrief: `Download Brief (.txt)`,
+        btnCopyBrief: `Copy Text`,
+        channelNoteTitle: `Documented institutional channel`,
+        channelNoteBody: `Company LinkedIn: linkedin.com/company/aitoretxea-spa/ · Complementary profile: linkedin.com/in/aitoretxea-spa/`,
+        footerSummary: `Institutional compilation grounded exclusively in public records and authorized editorial guidelines from the working dossier (cutoff: November 26, 2026). No confidential family records exposed.`,
+        footerIdentityTitle: `Visual identity note`,
+        footerIdentityBody: `Because no prior corporate brand manual or external website exists in the source dossier, this edition adopts a restrained navy, brass, and cream editorial system aligned with the organization’s principles of discretion and rigor.`
+      }
+    };
+
+    const DIMENSIONS = [
+      {
+        code: `01`,
+        title: { es: `Material`, en: `Tangible & Material` },
+        regime: { es: `Propiedad física e inmuebles`, en: `Physical property & real estate` },
+        desc: {
+          es: `Bienes muebles e inmuebles, tierras, objetos, edificios, infraestructura y otros activos físicos que requieren conservación material, regularización de títulos, tasación y administración sostenible.`,
+          en: `Movable and immovable property, land, objects, buildings, infrastructure, and physical assets requiring maintenance, title regularization, valuation, and sustainable administration.`
+        },
+        note: {
+          es: `Distinción jurídica: La posesión o inclusión en una masa hereditaria no equivale a titularidad societaria directa mientras no medie adjudicación o aporte formal.`,
+          en: `Legal distinction: Inclusion in an estate mass does not equal direct corporate ownership without formal adjudication or capital contribution.`
+        },
+        actions: {
+          es: [`Identificar`, `Documentar`, `Acreditar`, `Conservar`, `Administrar`, `Transmitir`],
+          en: [`Identify`, `Document`, `Verify`, `Preserve`, `Administer`, `Transmit`]
+        }
+      },
+      {
+        code: `02`,
+        title: { es: `Económica y financiera`, en: `Economic & Financial` },
+        regime: { es: `Capital y derechos económicos`, en: `Capital & economic rights` },
+        desc: {
+          es: `Capital, participaciones, inversiones, activos productivos, derechos económicos y acciones comprendidos en patrimonios familiares o sucesorios.`,
+          en: `Capital, equity stakes, investments, productive assets, economic rights, and shares held within family or succession estates.`
+        },
+        note: {
+          es: `Cautela regulatoria: El análisis económico y ordenamiento patrimonial no implica intermediación financiera ni administración de fondos regulada por la CMF.`,
+          en: `Regulatory caution: Economic analysis and patrimonial organization do not imply CMF-regulated financial intermediation or fund management.`
+        },
+        actions: {
+          es: [`Identificar`, `Valorar`, `Proteger`, `Optimizar`, `Transmitir`],
+          en: [`Identify`, `Assess`, `Protect`, `Optimize`, `Transmit`]
+        }
+      },
+      {
+        code: `03`,
+        title: { es: `Jurídica y hereditaria`, en: `Legal & Hereditary` },
+        regime: { es: `Derechos sucesorios y cuotas`, en: `Succession rights & quotas` },
+        desc: {
+          es: `Derechos sucesorios, cuotas hereditarias, cesiones de derechos, títulos y facultades con relevancia patrimonial en comunidades indivisas.`,
+          en: `Succession rights, hereditary shares, assignments of rights, titles, and legal entitlements within undivided communities.`
+        },
+        note: {
+          es: `Regla de separación: Debe distinguirse siempre entre el derecho en la comunidad hereditaria, el bien adjudicado y el activo incorporado al capital social.`,
+          en: `Separation rule: Always distinguish between an undivided hereditary right, an individually adjudicated asset, and formal corporate capital.`
+        },
+        actions: {
+          es: [`Acreditar`, `Documentar`, `Regularizar`, `Proteger`, `Transmitir`],
+          en: [`Verify`, `Document`, `Regularize`, `Protect`, `Transmit`]
+        }
+      },
+      {
+        code: `04`,
+        title: { es: `Societaria y asociativa`, en: `Corporate & Associative` },
+        regime: { es: `Participación institucional`, en: `Institutional membership` },
+        desc: {
+          es: `Participación o pertenencia jurídicamente reconocida en sociedades familiares, organizaciones, agrupaciones e instituciones.`,
+          en: `Legally recognized participation or membership in family companies, organizations, associations, and institutions.`
+        },
+        note: {
+          es: `Gobernanza: La administración de sociedades familiares se apoya en estatutos claros, protocolos familiares y definición precisa de facultades.`,
+          en: `Governance: Family company stewardship relies on clear bylaws, family governance protocols, and well-defined powers.`
+        },
+        actions: {
+          es: [`Documentar`, `Estructurar`, `Administrar`, `Desarrollar`, `Transmitir`],
+          en: [`Document`, `Structure`, `Administer`, `Develop`, `Transmit`]
+        }
+      },
+      {
+        code: `05`,
+        title: { es: `Cultural e inmaterial`, en: `Cultural & Intangible` },
+        regime: { es: `Intangibles y valor colectivo`, en: `Intangibles & collective value` },
+        desc: {
+          es: `Tradiciones, conocimientos, prácticas, expresiones culturales, lenguas, memoria e intangibles cuyo resguardo crea continuidad y valor intrínseco.`,
+          en: `Traditions, knowledge, practices, cultural expressions, languages, memory, and intangibles whose preservation sustains identity and intrinsic value.`
+        },
+        note: {
+          es: `Naturaleza no apropiable: No todo vínculo cultural constituye un bien transferible o comercializable; su valor exige reconocimiento, documentación y resguardo.`,
+          en: `Non-transferable nature: Not every cultural bond is a tradable asset; its value demands recognition, documentation, and protection.`
+        },
+        actions: {
+          es: [`Identificar`, `Documentar`, `Conservar`, `Poner en valor`, `Transmitir`],
+          en: [`Identify`, `Document`, `Preserve`, `Elevate`, `Transmit`]
+        }
+      },
+      {
+        code: `06`,
+        title: { es: `Histórica y documental`, en: `Historical & Documentary` },
+        regime: { es: `Archivos y conservación`, en: `Archives & preservation` },
+        desc: {
+          es: `Registros de conservación histórica, archivos, títulos antiguos, planos, antecedentes y documentos que permiten acreditar o reconstruir trayectorias.`,
+          en: `Historical preservation registries, archives, historic titles, plans, and records enabling verification and reconstruction of heritage trajectories.`
+        },
+        note: {
+          es: `Rigor histórico: Toda iniciativa de puesta en valor histórico debe distinguir entre hechos públicos documentados y testimonios familiares reservados.`,
+          en: `Historical rigor: Any heritage initiative must clearly separate publicly documented facts from private family recollections.`
+        },
+        actions: {
+          es: [`Identificar`, `Documentar`, `Acreditar`, `Conservar`, `Poner en valor`],
+          en: [`Identify`, `Document`, `Verify`, `Preserve`, `Elevate`]
+        }
+      },
+      {
+        code: `07`,
+        title: { es: `Genealógica e identitaria`, en: `Genealogical & Identity` },
+        regime: { es: `Estirpes, linajes y abolengos`, en: `Lineages & family archives` },
+        desc: {
+          es: `Genealogías, catastros de estirpes y abolengos, vínculos familiares y continuidad histórica entre generaciones bajo estrictos resguardos de privacidad.`,
+          en: `Genealogies, lineage registries, family ties, and historical continuity across generations maintained under strict privacy safeguards.`
+        },
+        note: {
+          es: `Resguardo ético: La documentación genealógica respeta la privacidad de personas vivas y evita la exposición pública de datos sensibles.`,
+          en: `Ethical safeguard: Genealogical documentation protects the privacy of living individuals and avoids public exposure of sensitive data.`
+        },
+        actions: {
+          es: [`Identificar`, `Documentar`, `Conservar`, `Proteger`, `Transmitir`],
+          en: [`Identify`, `Document`, `Preserve`, `Protect`, `Transmit`]
+        }
+      },
+      {
+        code: `08`,
+        title: { es: `Social y comunitaria`, en: `Social & Community` },
+        regime: { es: `Pertenencia y obra social`, en: `Belonging & community care` },
+        desc: {
+          es: `Derechos, vínculos y formas de participación en comunidades, pueblos, etnias y naciones, junto con la atención a necesidades de salud, educación, vivienda y vulnerabilidad.`,
+          en: `Rights, ties, and participation in communities, peoples, ethnicities, and nations, alongside attention to health, education, housing, and vulnerability.`
+        },
+        note: {
+          es: `Dignidad sin marketing: El apoyo a situaciones de vulnerabilidad se aborda con respeto humano, evitando cualquier dramatismo o instrumentalización.`,
+          en: `Dignity without marketing: Support in vulnerable circumstances is handled with human respect, avoiding any theatrics or exploitation.`
+        },
+        actions: {
+          es: [`Identificar`, `Proteger`, `Acompañar`, `Desarrollar`, `Transmitir`],
+          en: [`Identify`, `Protect`, `Support`, `Develop`, `Transmit`]
+        }
+      }
+    ];
+
+    const SPECIALTIES = [
+      { id: 1, pillar: `sucesiones`, es: `Gestión patrimonial familiar`, en: `Family patrimony management` },
+      { id: 2, pillar: `sucesiones`, es: `Administración de herencias indivisas`, en: `Undivided estate administration` },
+      { id: 3, pillar: `sucesiones`, es: `Planificación sucesoria`, en: `Succession planning` },
+      { id: 4, pillar: `sucesiones`, es: `Gobernanza familiar y protocolos familiares`, en: `Family governance & protocols` },
+      { id: 5, pillar: `mediacion`, es: `Mediación familiar y patrimonial`, en: `Family & patrimonial mediation` },
+      { id: 6, pillar: `mediacion`, es: `Resolución colaborativa de conflictos patrimoniales`, en: `Collaborative patrimonial conflict resolution` },
+      { id: 7, pillar: `sucesiones`, es: `Asesoría en patrimonio familiar`, en: `Family patrimony advisory` },
+      { id: 8, pillar: `inmuebles`, es: `Regularización y estudios de títulos de propiedad`, en: `Property title studies & regularization` },
+      { id: 9, pillar: `inmuebles`, es: `Tasación inmobiliaria`, en: `Real estate valuation` },
+      { id: 10, pillar: `sucesiones`, es: `Trámites sucesorios y legales`, en: `Succession & legal procedures` },
+      { id: 11, pillar: `inmuebles`, es: `Administración de bienes raíces patrimoniales`, en: `Heritage real estate management` },
+      { id: 12, pillar: `sucesiones`, es: `Protección y optimización de activos familiares`, en: `Protection & optimization of family assets` },
+      { id: 13, pillar: `mediacion`, es: `Coordinación y gestión de herederos`, en: `Heir coordination & management` },
+      { id: 14, pillar: `inmuebles`, es: `Gestión documental patrimonial`, en: `Patrimonial documentary management` },
+      { id: 15, pillar: `mediacion`, es: `Apoyo psicológico en conflictos familiares`, en: `Psychological support in family conflicts` },
+      { id: 16, pillar: `sucesiones`, es: `Asesoría legal sucesoria`, en: `Succession legal advisory` },
+      { id: 17, pillar: `sucesiones`, es: `Administración de sociedades familiares`, en: `Family company administration` },
+      { id: 18, pillar: `comunidad`, es: `Educación y capacitación en gestión patrimonial`, en: `Education & training in patrimony management` },
+      { id: 19, pillar: `comunidad`, es: `Responsabilidad social y obra comunitaria`, en: `Social responsibility & community work` },
+      { id: 20, pillar: `mediacion`, es: `Planificación patrimonial con enfoque humano y multidisciplinario`, en: `Human & multidisciplinary patrimonial planning` }
+    ];
+
+    const PILLAR_NAMES = {
+      sucesiones: { es: `Sucesiones y Gobernanza`, en: `Succession & Governance` },
+      inmuebles: { es: `Inmuebles y Títulos`, en: `Real Estate & Titles` },
+      mediacion: { es: `Mediación y Apoyo`, en: `Mediation & Support` },
+      comunidad: { es: `Educación y Comunidad`, en: `Education & Community` }
+    };
+
+    const METHOD_STEPS = [
+      { n: `01`, es: `Diagnóstico jurídico y documental`, en: `Legal & documentary diagnostic` },
+      { n: `02`, es: `Comprensión de activos y derechos`, en: `Understanding assets & rights` },
+      { n: `03`, es: `Análisis económico y de gestión`, en: `Economic & management analysis` },
+      { n: `04`, es: `Administración y coordinación`, en: `Administration & coordination` },
+      { n: `05`, es: `Dinámica familiar y social`, en: `Family & social dynamics` },
+      { n: `06`, es: `Acuerdos, protocolos y mediación`, en: `Agreements, protocols & mediation` },
+      { n: `07`, es: `Conservación y transmisión`, en: `Preservation & transmission` }
+    ];
+
+    const CHECKLIST_DOCS = [
+      { id: `chk_1`, es: `Certificados de posesión efectiva o testamentos vigentes`, en: `Effective possession certificates or active wills` },
+      { id: `chk_2`, es: `Copias de inscripciones de dominio, gravámenes y prohibiciones`, en: `Title deeds, liens, and encumbrance certificates` },
+      { id: `chk_3`, es: `Nómina referencial de coherederos o titulares de derechos`, en: `Reference roster of co-heirs or rightsholders` },
+      { id: `chk_4`, es: `Estatutos societarios, pactos o actas de sociedades familiares`, en: `Corporate bylaws, shareholder agreements, or minutes` },
+      { id: `chk_5`, es: `Inventario preliminar de derechos, marcas o archivos culturales`, en: `Preliminary inventory of rights, trademarks, or archives` },
+      { id: `chk_6`, es: `Antecedentes de conservación histórica o memoria documental (si aplica)`, en: `Historical preservation or archival records (if applicable)` }
+    ];
+
+    const EDITORIAL_LAYERS = [
+      {
+        id: `ed_1`,
+        title: { es: `Reserva, no autorreferencia y sobriedad`, en: `Confidentiality, non-self-reference & restraint` },
+        body: {
+          es: `Aitoretxea resguarda la identidad de accionistas, familiares, coherederos y terceros. Se evita toda grandilocuencia, victimización teatral o relatos personales identificables: la experiencia práctica se convierte en metodología institucional general.`,
+          en: `Aitoretxea safeguards the identity of shareholders, family members, co-heirs, and third parties. Grandiosity, theatrical victimhood, and identifiable personal stories are strictly avoided; practical experience is translated into general methodology.`
+        }
+      },
+      {
+        id: `ed_2`,
+        title: { es: `Separación estricta entre herencias y capital societario`, en: `Strict separation between estates and corporate capital` },
+        body: {
+          es: `La existencia de bienes, acciones o derechos dentro de una comunidad hereditaria no convierte automáticamente a Aitoretxea SpA en dueña directa ni autoriza presentarlos como capital propio sin el acto jurídico y registral correspondiente.`,
+          en: `The presence of property, shares, or rights inside an estate does not make Aitoretxea SpA their direct owner nor justify presenting them as corporate capital without formal legal contribution.`
+        }
+      },
+      {
+        id: `ed_3`,
+        title: { es: `Arquitectura editorial de la futura plataforma digital`, en: `Editorial architecture of the planned digital platform` },
+        body: {
+          es: `La hoja de ruta contempla un modelo híbrido entre revista intelectual, laboratorio de ideas y cuaderno de reflexión, con secciones previstas para Aitoretxea, Gestión Patrimonial, Patrimonio Histórico y Cultural, Genealogía, Derechos, Herramientas y Biblioteca. La implementación en repositorio aún se encuentra en definición.`,
+          en: `The roadmap envisions a hybrid model combining an intellectual journal, ideas laboratory, and reflection notebook, with planned sections for Aitoretxea, Patrimonial Management, Historical & Cultural Heritage, Genealogy, Rights, Tools, and Library. Repository deployment remains pending.`
+        }
+      }
+    ];
+
+    let appState = {
+      lang: `es`,
+      selectedDimension: 0,
+      specialtyFilter: `all`,
+      triage: {
+        nature: `herencia`,
+        heirs: `3-6`,
+        docs: `parcial`,
+        consensus: `diferencias`
+      },
+      checklist: {},
+      briefText: ``,
+      contactDraft: {
+        name: ``,
+        email: ``,
+        topic: `herencias`,
+        region: ``,
+        summary: ``
+      }
+    };
+
+    let openAccordionId = `ed_1`;
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Safe silent fallback inside sandbox */
+        }
+      }
+    }
+
+    function setLanguage(lang) {
+      appState.lang = lang === `en` ? `en` : `es`;
+      document.documentElement.lang = appState.lang;
+      applyTranslations();
+      renderDimensions();
+      renderSpecialties();
+      renderMethodSteps();
+      renderChecklist();
+      renderEditorialAccordions();
+      updateTriage(true);
+      updateLangButtons();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      persistState();
+    }
+
+    function updateLangButtons() {
+      const isEs = appState.lang === `es`;
+      const ids = [
+        [`top-lang-es`, isEs],
+        [`top-lang-en`, !isEs],
+        [`drawer-lang-es`, isEs],
+        [`drawer-lang-en`, !isEs]
+      ];
+      ids.forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.setAttribute(`aria-pressed`, pair[1] ? `true` : `false`);
+      });
+    }
+
+    function applyTranslations() {
+      const dict = I18N[appState.lang];
+      document.querySelectorAll(`[data-i18n]`).forEach(function (el) {
+        const key = el.getAttribute(`data-i18n`);
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+      document.querySelectorAll(`[data-i18n-opt]`).forEach(function (opt) {
+        const key = opt.getAttribute(`data-i18n-opt`);
+        if (dict[key] !== undefined) {
+          opt.textContent = dict[key];
+        }
+      });
+      document.querySelectorAll(`[data-i18n-ph]`).forEach(function (inp) {
+        const key = inp.getAttribute(`data-i18n-ph`);
+        if (dict[key] !== undefined) {
+          inp.setAttribute(`placeholder`, dict[key]);
+        }
+      });
+    }
+
+    function toggleEdgeNav(open) {
+      const drawer = document.getElementById(`edge-nav-drawer`);
+      const scrim = document.getElementById(`edge-nav-scrim`);
+      const trigger = document.getElementById(`edge-nav-open`);
+      const closeBtn = document.getElementById(`edge-nav-close`);
+      if (!drawer || !scrim || !trigger) return;
+
+      drawer.hidden = !open;
+      scrim.hidden = !open;
+      trigger.setAttribute(`aria-expanded`, open ? `true` : `false`);
+
+      if (open && closeBtn) {
+        closeBtn.focus();
+      } else if (!open) {
+        trigger.focus();
+      }
+    }
+
+    function navigateToSection(ev, targetId) {
+      if (ev) ev.preventDefault();
+      toggleEdgeNav(false);
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function selectDimension(index) {
+      appState.selectedDimension = index;
+      renderDimensions();
+      persistState();
+    }
+
+    function renderDimensions() {
+      const tabsEl = document.getElementById(`dimension-tabs`);
+      const codeEl = document.getElementById(`dim-detail-code`);
+      const regimeEl = document.getElementById(`dim-detail-regime`);
+      const titleEl = document.getElementById(`dim-detail-title`);
+      const descEl = document.getElementById(`dim-detail-desc`);
+      const noteEl = document.getElementById(`dim-detail-note`);
+      const actionsEl = document.getElementById(`dim-detail-actions`);
+      if (!tabsEl || !codeEl || !regimeEl || !titleEl || !descEl || !noteEl || !actionsEl) return;
+
+      const lang = appState.lang;
+      tabsEl.innerHTML = DIMENSIONS.map(function (dim, idx) {
+        const selected = idx === appState.selectedDimension;
+        return `
+          <button
+            type="button"
+            class="dim-btn"
+            role="tab"
+            aria-selected="${selected ? `true` : `false`}"
+            onclick="selectDimension(${idx})"
+          >
+            <span class="dim-btn-code">${lang === `es` ? `DIMENSIÓN` : `DIMENSION`} ${dim.code}</span>
+            <span class="dim-btn-title">${dim.title[lang]}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const active = DIMENSIONS[appState.selectedDimension] || DIMENSIONS[0];
+      codeEl.textContent = `${lang === `es` ? `DIMENSIÓN` : `DIMENSION`} ${active.code}`;
+      regimeEl.textContent = active.regime[lang];
+      titleEl.textContent = active.title[lang];
+      descEl.textContent = active.desc[lang];
+      noteEl.textContent = active.note[lang];
+      actionsEl.innerHTML = active.actions[lang].map(function (act) {
+        return `<span class="stamp-tag">${act}</span>`;
+      }).join(``);
+    }
+
+    function filterSpecialties(filterKey) {
+      appState.specialtyFilter = filterKey;
+      document.querySelectorAll(`#specialty-filters .filter-tab`).forEach(function (btn) {
+        const active = btn.getAttribute(`data-filter`) === filterKey;
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+      renderSpecialties();
+      persistState();
+    }
+
+    function renderSpecialties() {
+      const grid = document.getElementById(`specialty-grid`);
+      if (!grid) return;
+      const lang = appState.lang;
+      const list = appState.specialtyFilter === `all`
+        ? SPECIALTIES
+        : SPECIALTIES.filter(function (s) { return s.pillar === appState.specialtyFilter; });
+
+      grid.innerHTML = list.map(function (item) {
+        const num = item.id < 10 ? `0${item.id}` : `${item.id}`;
+        const pillarLabel = PILLAR_NAMES[item.pillar][lang];
+        return `
+          <article class="specialty-item">
+            <span class="specialty-num">${num}</span>
+            <span class="specialty-name">${item[lang]}</span>
+            <span class="specialty-pillar">${pillarLabel}</span>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderMethodSteps() {
+      const container = document.getElementById(`method-steps-grid`);
+      if (!container) return;
+      const lang = appState.lang;
+      container.innerHTML = METHOD_STEPS.map(function (st) {
+        return `
+          <div class="step-card">
+            <span class="label-voice" style="color:var(--tertiary);">${lang === `es` ? `FASE` : `PHASE`} ${st.n}</span>
+            <strong style="font-size:0.95rem;">${st[lang]}</strong>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function updateTriage(skipPersist) {
+      const natureEl = document.getElementById(`triage-nature`);
+      const heirsEl = document.getElementById(`triage-heirs`);
+      const docsEl = document.getElementById(`triage-docs`);
+      const consEl = document.getElementById(`triage-consensus`);
+      const tagEl = document.getElementById(`triage-level-tag`);
+      const titleEl = document.getElementById(`triage-summary-title`);
+      const bodyEl = document.getElementById(`triage-summary-body`);
+      const listEl = document.getElementById(`triage-priorities`);
+      if (!natureEl || !heirsEl || !docsEl || !consEl || !tagEl || !titleEl || !bodyEl || !listEl) return;
+
+      appState.triage = {
+        nature: natureEl.value,
+        heirs: heirsEl.value,
+        docs: docsEl.value,
+        consensus: consEl.value
+      };
+
+      let score = 1;
+      if (heirsEl.value === `3-6`) score += 1;
+      if (heirsEl.value === `7+`) score += 2;
+      if (docsEl.value === `parcial`) score += 1;
+      if (docsEl.value === `disperso`) score += 2;
+      if (consEl.value === `diferencias`) score += 1;
+      if (consEl.value === `complejo`) score += 2;
+
+      const lang = appState.lang;
+      let levelText = lang === `es` ? `Ordenamiento Estándar` : `Standard Structuring`;
+      let summaryHead = lang === `es` ? `Diagnóstico preventivo y consolidación documental` : `Preventive diagnostic & documentary consolidation`;
+      let summaryBody = lang === `es`
+        ? `La situación presenta condiciones favorables para ordenar titularidades, definir roles de administración y prevenir fricciones futuras.`
+        : `Conditions are favorable for organizing titles, defining stewardship roles, and preventing future friction.`;
+
+      if (score >= 4 && score <= 5) {
+        levelText = lang === `es` ? `Complejidad Intermedia` : `Intermediate Complexity`;
+        summaryHead = lang === `es` ? `Coordinación multidisciplinaria y estudio de antecedentes` : `Multidisciplinary coordination & record review`;
+        summaryBody = lang === `es`
+          ? `Conviene combinar levantamiento documental riguroso, inventario separado de activos y mesas de trabajo estructuradas entre las partes.`
+          : `Recommended approach combines rigorous documentary review, asset separation inventory, and structured co-heir coordination.`;
+      } else if (score >= 6) {
+        levelText = lang === `es` ? `Alta Prioridad de Gobernanza` : `High Governance Priority`;
+        summaryHead = lang === `es` ? `Intervención integral por fases con mediación y resguardo jurídico` : `Phased comprehensive intervention with mediation & legal safeguard`;
+        summaryBody = lang === `es`
+          ? `La convergencia de múltiples partes, dispersión registral o tensiones requiere priorizar diagnóstico legal-documental, mediación colaborativa y protocolos claros antes de cualquier decisión patrimonial.`
+          : `Multiple parties, scattered records, or active tensions call for prioritizing legal-documentary diagnostic, collaborative mediation, and clear protocols first.`;
+      }
+
+      const priorities = [];
+      if (docsEl.value !== `ordenado`) {
+        priorities.push(lang === `es`
+          ? `Reconstruir inventario y validar inscripciones vigentes o estudios de títulos.`
+          : `Reconstruct inventory and validate current title registrations.`);
+      }
+      if (consEl.value !== `alineado`) {
+        priorities.push(lang === `es`
+          ? `Establecer canal neutral de mediación y criterios comunes de comunicación.`
+          : `Establish neutral mediation channels and shared communication rules.`);
+      }
+      if (natureEl.value === `herencia`) {
+        priorities.push(lang === `es`
+          ? `Diferenciar derechos en la comunidad hereditaria de bienes adjudicados o sociedades.`
+          : `Separate undivided estate rights from adjudicated assets or corporate equity.`);
+      } else if (natureEl.value === `inmueble`) {
+        priorities.push(lang === `es`
+          ? `Verificar estudio de títulos, tasación y eventual categoría de conservación.`
+          : `Verify title chain, property valuation, and any preservation registry status.`);
+      } else if (natureEl.value === `gobernanza`) {
+        priorities.push(lang === `es`
+          ? `Revisar estatutos vigentes y diseñar protocolo familiar de toma de decisiones.`
+          : `Review current corporate bylaws and design a family decision-making protocol.`);
+      } else {
+        priorities.push(lang === `es`
+          ? `Separar fuentes históricas verificables de testimonios familiares bajo reserva.`
+          : `Separate verifiable historical records from confidential family recollections.`);
+      }
+
+      tagEl.textContent = levelText;
+      titleEl.textContent = summaryHead;
+      bodyEl.textContent = summaryBody;
+      listEl.innerHTML = priorities.map(function (p) { return `<li>${p}</li>`; }).join(``);
+
+      if (!skipPersist) persistState();
+    }
+
+    function applyTriageToContact() {
+      const topicEl = document.getElementById(`cf-topic`);
+      const summaryEl = document.getElementById(`cf-summary`);
+      const titleEl = document.getElementById(`triage-summary-title`);
+      const tagEl = document.getElementById(`triage-level-tag`);
+      if (!topicEl || !summaryEl || !titleEl || !tagEl) return;
+
+      const mapTopic = {
+        herencia: `herencias`,
+        inmueble: `inmuebles`,
+        gobernanza: `gobernanza`,
+        cultural: `cultural`
+      };
+      topicEl.value = mapTopic[appState.triage.nature] || `herencias`;
+
+      const checkedCount = Object.values(appState.checklist).filter(Boolean).length;
+      const lang = appState.lang;
+      summaryEl.value = lang === `es`
+        ? `Diagnóstico preliminar (${tagEl.textContent}): ${titleEl.textContent}. Partes: ${appState.triage.heirs}; Estado documental: ${appState.triage.docs}; Dinámica: ${appState.triage.consensus}. Lista documental verificada: ${checkedCount}/${CHECKLIST_DOCS.length}.`
+        : `Preliminary diagnostic (${tagEl.textContent}): ${titleEl.textContent}. Parties: ${appState.triage.heirs}; Records: ${appState.triage.docs}; Dynamics: ${appState.triage.consensus}. Checklist verified: ${checkedCount}/${CHECKLIST_DOCS.length}.`;
+
+      navigateToSection(null, `sec-contacto`);
+      summaryEl.focus();
+    }
+
+    function downloadTriageReport() {
+      const tagEl = document.getElementById(`triage-level-tag`);
+      const titleEl = document.getElementById(`triage-summary-title`);
+      const bodyEl = document.getElementById(`triage-summary-body`);
+      if (!tagEl || !titleEl || !bodyEl) return;
+
+      const lang = appState.lang;
+      const content = lang === `es`
+        ? `AITORETXEA SpA — HOJA DE ORIENTACIÓN PRELIMINAR\n==========================================\nPrioridad sugerida: ${tagEl.textContent}\nEnfoque: ${titleEl.textContent}\nDetalle: ${bodyEl.textContent}\nParámetros: caso=${appState.triage.nature}, partes=${appState.triage.heirs}, documentos=${appState.triage.docs}, acuerdos=${appState.triage.consensus}\nNota: Documento generado localmente con fines de ordenamiento previo.`
+        : `AITORETXEA SpA — PRELIMINARY ORIENTATION SHEET\n============================================\nSuggested priority: ${tagEl.textContent}\nFocus: ${titleEl.textContent}\nDetail: ${bodyEl.textContent}\nParameters: case=${appState.triage.nature}, parties=${appState.triage.heirs}, records=${appState.triage.docs}, consensus=${appState.triage.consensus}\nNote: Locally generated preliminary planning sheet.`;
+
+      triggerExport(content, `aitoretxea_orientacion_${lang}.txt`);
+    }
+
+    function toggleChecklistItem(id, checked) {
+      appState.checklist[id] = Boolean(checked);
+      renderChecklist();
+      persistState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      const pctEl = document.getElementById(`checklist-pct`);
+      const barEl = document.getElementById(`checklist-progressbar`);
+      const fillEl = document.getElementById(`checklist-fill`);
+      if (!container || !pctEl || !barEl || !fillEl) return;
+
+      const lang = appState.lang;
+      let done = 0;
+      container.innerHTML = CHECKLIST_DOCS.map(function (doc) {
+        const isChecked = Boolean(appState.checklist[doc.id]);
+        if (isChecked) done += 1;
+        return `
+          <label class="check-row" for="${doc.id}">
+            <input
+              type="checkbox"
+              id="${doc.id}"
+              ${isChecked ? `checked` : ``}
+              onchange="toggleChecklistItem('${doc.id}', this.checked)"
+            >
+            <span style="font-size:0.9rem;">${doc[lang]}</span>
+          </label>
+        `;
+      }).join(``);
+
+      const pct = Math.round((done / CHECKLIST_DOCS.length) * 100);
+      pctEl.textContent = `${pct}% (${done}/${CHECKLIST_DOCS.length})`;
+      barEl.setAttribute(`aria-valuenow`, String(pct));
+      fillEl.style.width = `${pct}%`;
+    }
+
+    function resetChecklist(btn) {
+      const dict = I18N[appState.lang];
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = dict.btnResetConfirm;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = dict.btnResetChecklist;
+      appState.checklist = {};
+      renderChecklist();
+      persistState();
+    }
+
+    function toggleAccordion(id) {
+      openAccordionId = openAccordionId === id ? `` : id;
+      renderEditorialAccordions();
+    }
+
+    function renderEditorialAccordions() {
+      const container = document.getElementById(`editorial-accordions`);
+      if (!container) return;
+      const lang = appState.lang;
+      container.innerHTML = EDITORIAL_LAYERS.map(function (item) {
+        const isOpen = openAccordionId === item.id;
+        return `
+          <div class="accordion-item">
+            <button
+              type="button"
+              class="accordion-trigger"
+              aria-expanded="${isOpen ? `true` : `false`}"
+              onclick="toggleAccordion('${item.id}')"
+            >
+              <span>${item.title[lang]}</span>
+              <span class="label-voice" aria-hidden="true">${isOpen ? `−` : `+`}</span>
+            </button>
+            <div class="accordion-body" ${isOpen ? `` : `hidden`}>
+              ${item.body[lang]}
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function copyReferenceUrl(text, msgId) {
+      const msgEl = document.getElementById(msgId);
+      const dict = I18N[appState.lang];
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (msgEl) msgEl.textContent = dict.copiedMsg;
+        }).catch(function () {
+          if (msgEl) msgEl.textContent = text;
+        });
+      } else if (msgEl) {
+        msgEl.textContent = text;
+      }
+    }
+
+    function handleContactSubmit(ev) {
+      ev.preventDefault();
+      const nameEl = document.getElementById(`cf-name`);
+      const emailEl = document.getElementById(`cf-email`);
+      const topicEl = document.getElementById(`cf-topic`);
+      const regionEl = document.getElementById(`cf-region`);
+      const summaryEl = document.getElementById(`cf-summary`);
+      const privEl = document.getElementById(`cf-privacy`);
+      const feedbackEl = document.getElementById(`cf-feedback`);
+      const emptyEl = document.getElementById(`brief-empty`);
+      const readyEl = document.getElementById(`brief-ready`);
+      const previewEl = document.getElementById(`brief-preview-text`);
+      if (!nameEl || !emailEl || !topicEl || !regionEl || !summaryEl || !privEl || !feedbackEl || !emptyEl || !readyEl || !previewEl) return;
+
+      const lang = appState.lang;
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+      const summary = summaryEl.value.trim();
+
+      if (name.length < 2) {
+        showFormError(feedbackEl, lang === `es` ? `Ingrese un nombre o referencia de contacto.` : `Please enter a contact name or reference.`);
+        nameEl.focus();
+        return;
+      }
+      if (!email.includes(`@`) || !email.includes(`.`)) {
+        showFormError(feedbackEl, lang === `es` ? `Ingrese un correo electrónico válido para recibir respuesta.` : `Please enter a valid reply email address.`);
+        emailEl.focus();
+        return;
+      }
+      if (summary.length < 20) {
+        showFormError(feedbackEl, lang === `es` ? `Describa brevemente su consulta (mínimo 20 caracteres, sin datos sensibles).` : `Please provide a brief inquiry summary (minimum 20 characters, no sensitive personal data).`);
+        summaryEl.focus();
+        return;
+      }
+      if (!privEl.checked) {
+        showFormError(feedbackEl, lang === `es` ? `Confirme el resguardo de privacidad local antes de generar la minuta.` : `Please confirm the local privacy acknowledgment before generating the brief.`);
+        privEl.focus();
+        return;
+      }
+
+      const topicLabel = topicEl.options[topicEl.selectedIndex] ? topicEl.options[topicEl.selectedIndex].textContent : topicEl.value;
+      const region = regionEl.value.trim() || (lang === `es` ? `No especificada` : `Not specified`);
+
+      const brief = lang === `es`
+        ? `MINUTA CONFIDENCIAL DE CONSULTA — AITORETXEA SpA\n-----------------------------------------------\nContacto: ${name}\nCorreo: ${email}\nÁmbito: ${topicLabel}\nJurisdicción / Ubicación: ${region}\nSíntesis:\n${summary}\n\nCanal de envío recomendado: linkedin.com/company/aitoretxea-spa/\nNota: Documento generado localmente para resguardo de privacidad.`
+        : `CONFIDENTIAL CONSULTATION BRIEF — AITORETXEA SpA\n-----------------------------------------------\nContact: ${name}\nEmail: ${email}\nScope: ${topicLabel}\nLocation / Jurisdiction: ${region}\nSummary:\n${summary}\n\nRecommended channel: linkedin.com/company/aitoretxea-spa/\nNote: Generated locally to preserve privacy.`;
+
+      appState.briefText = brief;
+      appState.contactDraft = {
+        name: name,
+        email: email,
+        topic: topicEl.value,
+        region: regionEl.value.trim(),
+        summary: summary
+      };
+
+      feedbackEl.classList.remove(`is-error`);
+      feedbackEl.hidden = false;
+      feedbackEl.textContent = lang === `es`
+        ? `Minuta generada correctamente. Puede descargarla o copiar el texto para enviarla por el canal institucional.`
+        : `Brief generated successfully. You may download or copy it to submit via the institutional channel.`;
+
+      previewEl.textContent = brief;
+      emptyEl.hidden = true;
+      readyEl.hidden = false;
+      persistState();
+    }
+
+    function showFormError(el, msg) {
+      el.classList.add(`is-error`);
+      el.hidden = false;
+      el.textContent = msg;
+    }
+
+    function downloadBriefTxt() {
+      if (!appState.briefText) return;
+      triggerExport(appState.briefText, `aitoretxea_minuta_${appState.lang}.txt`);
+    }
+
+    function copyBriefText() {
+      const msgEl = document.getElementById(`brief-copy-status`);
+      if (!appState.briefText) return;
+      const okMsg = appState.lang === `es` ? `Minuta copiada al portapapeles` : `Brief copied to clipboard`;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(appState.briefText).then(function () {
+          if (msgEl) msgEl.textContent = okMsg;
+        }).catch(function () {
+          if (msgEl) msgEl.textContent = okMsg;
+        });
+      }
+    }
+
+    function triggerExport(content, filename) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        return;
+      }
+      const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function initScrollReveal() {
+      if (typeof IntersectionObserver === `undefined`) return;
+      const sections = document.querySelectorAll(`.reveal-section`);
+      sections.forEach(function (sec) { sec.classList.add(`is-pending`); });
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(`is-pending`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function (sec) { observer.observe(sec); });
+    }
+
+    function restoreUiFromState() {
+      const natureEl = document.getElementById(`triage-nature`);
+      const heirsEl = document.getElementById(`triage-heirs`);
+      const docsEl = document.getElementById(`triage-docs`);
+      const consEl = document.getElementById(`triage-consensus`);
+      if (natureEl && appState.triage.nature) natureEl.value = appState.triage.nature;
+      if (heirsEl && appState.triage.heirs) heirsEl.value = appState.triage.heirs;
+      if (docsEl && appState.triage.docs) docsEl.value = appState.triage.docs;
+      if (consEl && appState.triage.consensus) consEl.value = appState.triage.consensus;
+
+      const nameEl = document.getElementById(`cf-name`);
+      const emailEl = document.getElementById(`cf-email`);
+      const topicEl = document.getElementById(`cf-topic`);
+      const regionEl = document.getElementById(`cf-region`);
+      const summaryEl = document.getElementById(`cf-summary`);
+      if (appState.contactDraft) {
+        if (nameEl && appState.contactDraft.name) nameEl.value = appState.contactDraft.name;
+        if (emailEl && appState.contactDraft.email) emailEl.value = appState.contactDraft.email;
+        if (topicEl && appState.contactDraft.topic) topicEl.value = appState.contactDraft.topic;
+        if (regionEl && appState.contactDraft.region) regionEl.value = appState.contactDraft.region;
+        if (summaryEl && appState.contactDraft.summary) summaryEl.value = appState.contactDraft.summary;
+      }
+
+      if (appState.briefText) {
+        const emptyEl = document.getElementById(`brief-empty`);
+        const readyEl = document.getElementById(`brief-ready`);
+        const previewEl = document.getElementById(`brief-preview-text`);
+        if (emptyEl && readyEl && previewEl) {
+          previewEl.textContent = appState.briefText;
+          emptyEl.hidden = true;
+          readyEl.hidden = false;
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          /* Ignore state read failures and use defaults */
+        }
+      }
+
+      document.documentElement.lang = appState.lang === `en` ? `en` : `es`;
+      restoreUiFromState();
+      applyTranslations();
+      updateLangButtons();
+      renderDimensions();
+      filterSpecialties(appState.specialtyFilter || `all`);
+      renderMethodSteps();
+      renderChecklist();
+      renderEditorialAccordions();
+      updateTriage(true);
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      document.addEventListener(`keydown`, function (e) {
+        if (e.key === `Escape`) {
+          const drawer = document.getElementById(`edge-nav-drawer`);
+          if (drawer && !drawer.hidden) toggleEdgeNav(false);
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
